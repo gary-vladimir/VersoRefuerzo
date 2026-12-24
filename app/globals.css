@@ -1,6 +1,7 @@
 @import "../styles/tokens.css";
 @import "../styles/animations.css";
 @import "../styles/sky.css";
+@import "../styles/paths.css";
 
 * {
   box-sizing: border-box;

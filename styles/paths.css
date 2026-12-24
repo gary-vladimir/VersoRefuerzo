@@ -1,0 +1,115 @@
+/* "Caminos": the grid of curated paths. */
+
+.vr-path-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  padding: 16px 20px 0;
+}
+.vr-path {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-2xl);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.vr-path-cover {
+  position: relative;
+  overflow: hidden;
+  min-height: 128px;
+  padding: 18px 92px 18px 18px;
+  color: #fff;
+}
+.vr-path-cover h2 {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.vr-path-cover p {
+  position: relative;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.vr-path-watermark {
+  position: absolute;
+  right: -26px;
+  bottom: -30px;
+  opacity: 0.32;
+}
+.vr-path-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 18px;
+}
+.vr-path-verses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vr-path-verses li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-muted);
+  background: var(--c-card-soft);
+}
+.vr-path-verses li[data-owned="true"] {
+  color: var(--tag-emerald-fg);
+  background: var(--tag-emerald-bg);
+}
+.vr-path-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: var(--c-card-soft);
+}
+.vr-path-track > div {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s var(--ease-out);
+}
+.vr-path-cta {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  border-radius: var(--r-full);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-primary);
+}
+.vr-path-cta:disabled {
+  opacity: 0.6;
+}
+.vr-path-cta-quiet {
+  color: var(--c-indigo-700);
+  background: var(--c-indigo-50);
+}
+
+/* Link card shown on Home. */
+.vr-path-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-2xl);
+  color: var(--c-text);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
