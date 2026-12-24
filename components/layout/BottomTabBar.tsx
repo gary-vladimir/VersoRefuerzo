@@ -73,7 +73,7 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
               flexDirection: "column",
               alignItems: "center",
               gap: 3,
-              padding: "8px 12px",
+              padding: "8px 10px",
               minHeight: 48,
               borderRadius: 14,
               textDecoration: "none",
@@ -103,6 +103,7 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
                 fontSize: 10,
                 fontWeight: 600,
                 letterSpacing: 0.3,
+                whiteSpace: "nowrap",
               }}
             >
               {tab.label}
