@@ -23,7 +23,15 @@ export default async function ListenPage({
   const t = T[locale];
 
   const source = parsePracticeSource(await searchParams);
-  const { verses } = await loadMiniGameVerses(user.id, MAX_VERSES, source);
+  // The whole library comes shuffled, like a playlist. A chosen group is
+  // heard in Bible order: a psalm verse by verse makes sense that way.
+  const ordered = source.kind !== "all";
+  const pool = await loadMiniGameVerses(user.id, ordered ? Infinity : MAX_VERSES, source);
+  const verses = ordered
+    ? pool.verses
+        .sort((a, b) => compareRefs(a.verse.canonicalRef, b.verse.canonicalRef))
+        .slice(0, MAX_VERSES)
+    : pool.verses;
 
   if (verses.length === 0) {
     return source.kind === "all" ? (
@@ -31,12 +39,6 @@ export default async function ListenPage({
     ) : (
       <PracticeEmptyState message={t.practiceEmptyPool} ctaLabel={t.practicePickAnother} ctaHref="/practice" />
     );
-  }
-
-  // The whole library comes shuffled, like a playlist. A chosen group is
-  // heard in Bible order: a psalm verse by verse makes sense that way.
-  if (source.kind !== "all") {
-    verses.sort((a, b) => compareRefs(a.verse.canonicalRef, b.verse.canonicalRef));
   }
 
   const queue: ListenItem[] = verses.map(({ verse, text, copyright }) => ({

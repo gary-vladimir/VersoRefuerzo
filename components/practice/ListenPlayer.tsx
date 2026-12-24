@@ -45,6 +45,7 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
   const [piece, setPiece] = useState({ start: 0, end: 0 });
   const [word, setWord] = useState<number | null>(null);
   const [unsupported, setUnsupported] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [rate, setRate] = useState(1);
   const [recall, setRecall] = useState(true);
@@ -58,6 +59,8 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
   const run = useRef(0);
   // The piece to continue from after a pause; null starts the verse over.
   const resumeAt = useRef<number | null>(null);
+  // Ends the silence to recite before its time.
+  const endPause = useRef<() => void>(() => {});
 
   const item = queue[at]!;
   const playing = part !== "idle";
@@ -86,20 +89,27 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
     return () => speechSynthesis.removeEventListener?.("voiceschanged", load);
   }, [item.lang]);
 
-  // A phone that locks its screen also goes quiet.
+  // A phone that locks its screen also goes quiet. The browser drops the lock
+  // whenever the page is hidden, so it is asked for again on the way back.
   useEffect(() => {
     if (!playing || !navigator.wakeLock) return;
     let lock: WakeLockSentinel | null = null;
     let over = false;
-    navigator.wakeLock.request("screen").then(
-      (l) => {
-        if (over) void l.release();
-        else lock = l;
-      },
-      () => {},
-    );
+    const request = () => {
+      if (document.visibilityState !== "visible") return;
+      navigator.wakeLock.request("screen").then(
+        (l) => {
+          if (over) void l.release();
+          else lock = l;
+        },
+        () => {},
+      );
+    };
+    request();
+    document.addEventListener("visibilitychange", request);
     return () => {
       over = true;
+      document.removeEventListener("visibilitychange", request);
       void lock?.release();
     };
   }, [playing]);
@@ -114,6 +124,7 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
   async function start(from: number, fromPiece: number | null = null) {
     const mine = ++run.current;
     const over = () => mine !== run.current;
+    setFailed(false);
     if (speechSynthesis.speaking) speechSynthesis.cancel();
     let i = from;
     let first = fromPiece;
@@ -135,7 +146,10 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
           if (over()) return;
           if (settings.current.recall) {
             setPart("recall");
-            await wait(recallPause(verse.text));
+            await Promise.race([
+              wait(recallPause(verse.text)),
+              new Promise<void>((resolve) => (endPause.current = resolve)),
+            ]);
             if (over()) return;
           }
         }
@@ -159,9 +173,11 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
       stop();
       setAt(0);
     } catch {
+      // Often a voice that needs a connection: keep the controls, so play
+      // tries again from the same place.
       if (over()) return;
       stop();
-      setUnsupported(true);
+      setFailed(true);
     }
   }
 
@@ -249,6 +265,11 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
           </p>
         ) : (
           <>
+            {failed && (
+              <p role="alert" className="vr-listen-alert">
+                {t.failed}
+              </p>
+            )}
             <div className="vr-listen-controls">
               <button
                 type="button"
@@ -284,7 +305,10 @@ export function ListenPlayer({ queue: initial, locale }: { queue: ListenItem[]; 
               <button
                 type="button"
                 aria-pressed={recall}
-                onClick={() => setRecall(!recall)}
+                onClick={() => {
+                  setRecall(!recall);
+                  if (recall) endPause.current();
+                }}
                 className="vr-press vr-listen-glass"
               >
                 <Mic size={14} /> {t.recallOption}
