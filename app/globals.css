@@ -3,6 +3,7 @@
 @import "../styles/sky.css";
 @import "../styles/paths.css";
 @import "../styles/practice.css";
+@import "../styles/art.css";
 
 * {
   box-sizing: border-box;

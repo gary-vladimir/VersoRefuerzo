@@ -90,11 +90,11 @@ export function SpokenRecall({
         <p role="alert" style={{ margin: "8px 0 0", fontSize: 14, lineHeight: 1.5 }}>
           {error === "denied" ? t.denied : t.failed}
         </p>
-        <div className="vr-recite-actions">
-          <button type="button" onClick={onCancel} className="vr-press vr-recite-quiet">
+        <div className="vr-actions">
+          <button type="button" onClick={onCancel} className="vr-press vr-btn-quiet">
             {t.cancel}
           </button>
-          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="vr-press vr-recite-main">
+          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="vr-press vr-btn-main">
             {t.retry}
           </button>
         </div>
@@ -161,18 +161,18 @@ export function SpokenRecall({
             type="button"
             disabled={disabled}
             onClick={() => setAttempt((n) => n + 1)}
-            className="vr-press vr-recite-quiet"
+            className="vr-press vr-btn-quiet"
           >
             <Refresh size={14} /> {t.retry}
           </button>
         </>
       ) : (
         <>
-          <div className="vr-recite-actions">
-            <button type="button" onClick={onCancel} className="vr-press vr-recite-quiet">
+          <div className="vr-actions">
+            <button type="button" onClick={onCancel} className="vr-press vr-btn-quiet">
               {t.cancel}
             </button>
-            <button type="button" onClick={finish} className="vr-press vr-recite-main">
+            <button type="button" onClick={finish} className="vr-press vr-btn-main">
               {t.finish}
             </button>
           </div>

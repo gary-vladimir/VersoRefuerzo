@@ -174,9 +174,9 @@ export function FadeSession({ verse, text, copyright, seed, single, locale }: Pr
                 </button>
               </p>
             )}
-            <div className="vr-recite-actions">
+            <div className="vr-actions">
               {single ? (
-                <Link href="/practice/fade" className="vr-press vr-recite-quiet">
+                <Link href="/practice/fade" className="vr-press vr-btn-quiet">
                   {t.another}
                 </Link>
               ) : (
@@ -185,14 +185,14 @@ export function FadeSession({ verse, text, copyright, seed, single, locale }: Pr
                   // The next pick depends on this practice being on record.
                   disabled={saving === "busy"}
                   onClick={() => router.refresh()}
-                  className="vr-press vr-recite-quiet"
+                  className="vr-press vr-btn-quiet"
                 >
                   {t.another}
                 </button>
               )}
               <Link
                 href={{ pathname: "/practice/classic", query: { verse: verse.id } }}
-                className="vr-press vr-recite-main"
+                className="vr-press vr-btn-main"
               >
                 {t.recite}
               </Link>
@@ -221,7 +221,7 @@ export function FadeSession({ verse, text, copyright, seed, single, locale }: Pr
               <button
                 type="button"
                 onClick={() => (last ? finish() : go(step + 1))}
-                className="vr-press vr-recite-main"
+                className="vr-press vr-btn-main"
                 style={{ flex: 1, minHeight: 52, fontSize: 16 }}
               >
                 {last ? t.finish : t.next}

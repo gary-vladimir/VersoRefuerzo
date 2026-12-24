@@ -14,8 +14,11 @@ import { formatDisplay } from "@/lib/bible/reference";
 import { VerseIcon } from "@/components/icons/VerseIcons";
 import { useToast } from "@/components/ui/Toast";
 import { QualityButtons } from "@/components/practice/QualityButtons";
+import { VerseArtSheet } from "@/components/verse/VerseArtSheet";
+import type { ArtVerse } from "@/lib/art/verseArt";
+import { FEATURES } from "@/lib/i18n/features";
 import { play } from "@/lib/sounds/player";
-import { Pencil, Trash, Eye, Refresh, Bulb, Check } from "@/components/icons/UiIcons";
+import { Pencil, Trash, Eye, Refresh, Bulb, Check, Picture, Sparkles } from "@/components/icons/UiIcons";
 import type { Quality } from "@/lib/srs/sm2";
 import type { Verse } from "@/db/schema";
 import { T } from "@/lib/i18n/strings";
@@ -73,14 +76,16 @@ export function CardViewClient({
   const [graded, setGraded] = useState(false);
   // Per-reveal start time so the recorded session has a sensible duration.
   const [revealedAt, setRevealedAt] = useState<number | null>(null);
+  // What the image sheet draws; the sheet is open while this is set.
+  const [art, setArt] = useState<ArtVerse | null>(null);
 
   const color = isCardColor(verse.color) ? verse.color : "indigo";
   const icon = isVerseIcon(verse.icon) ? verse.icon : "bible";
   const refDisplay = formatDisplay(verse.canonicalRef, locale);
   const masteryPct = Math.round((verse.mastery ?? 0) * 100);
 
-  async function ensureText() {
-    if (text || textLoading) return;
+  async function ensureText(): Promise<string | null> {
+    if (text || textLoading) return text;
     setTextLoading(true);
     try {
       const res = await fetch(
@@ -89,10 +94,30 @@ export function CardViewClient({
       if (res.ok) {
         const j = (await res.json()) as { text: string };
         setText(j.text);
+        return j.text;
       }
+      return null;
+    } catch {
+      return null;
     } finally {
       setTextLoading(false);
     }
+  }
+
+  async function openArt() {
+    const verseText = await ensureText();
+    if (!verseText) {
+      toast.show({ message: FEATURES[locale].art.failed });
+      return;
+    }
+    setArt({
+      canonicalRef: verse.canonicalRef,
+      label: refDisplay,
+      version: verse.version,
+      text: verseText,
+      color,
+      copyright: copyrightAttribution,
+    });
   }
 
   async function reveal() {
@@ -373,19 +398,9 @@ export function CardViewClient({
               aria-pressed={hintShown}
               className="vr-press"
               style={{
+                ...pillStyle,
                 background: hintShown ? `var(--card-${color}-tint)` : "#fff",
-                border: "none",
-                borderRadius: 999,
-                padding: "10px 14px",
-                minHeight: 40,
-                fontSize: 12,
-                fontWeight: 700,
                 color: "var(--c-text)",
-                boxShadow: "var(--shadow-xs)",
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
               }}
             >
               <Bulb size={14} /> {t.showHint}
@@ -396,24 +411,20 @@ export function CardViewClient({
           <Link
             href={{ pathname: "/practice/classic", query: { verse: verse.id } }}
             className="vr-press"
-            style={{
-              background: "#fff",
-              border: "none",
-              borderRadius: 999,
-              padding: "10px 14px",
-              minHeight: 40,
-              fontSize: 12,
-              fontWeight: 700,
-              color: "var(--c-indigo-700)",
-              boxShadow: "var(--shadow-xs)",
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-            }}
+            style={pillStyle}
           >
             <Refresh size={14} /> {t.practiceNow}
           </Link>
+          <Link
+            href={{ pathname: "/practice/fade", query: { source: "custom", verses: verse.id } }}
+            className="vr-press"
+            style={pillStyle}
+          >
+            <Sparkles size={14} /> {FEATURES[locale].fade.learn}
+          </Link>
+          <button type="button" onClick={openArt} className="vr-press" style={pillStyle}>
+            <Picture size={14} /> {FEATURES[locale].art.button}
+          </button>
         </div>
       </div>
 
@@ -473,9 +484,28 @@ export function CardViewClient({
           {T[locale].masteryPercent(masteryPct)}
         </span>
       </div>
+
+      {art && <VerseArtSheet verse={art} icon={icon} locale={locale} onClose={() => setArt(null)} />}
     </main>
   );
 }
+
+const pillStyle: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 6,
+  minHeight: 40,
+  padding: "10px 14px",
+  border: "none",
+  borderRadius: 999,
+  background: "#fff",
+  color: "var(--c-indigo-700)",
+  boxShadow: "var(--shadow-xs)",
+  fontSize: 12,
+  fontWeight: 700,
+  textDecoration: "none",
+  cursor: "pointer",
+};
 
 const primaryButtonStyle: React.CSSProperties = {
   display: "inline-flex",
