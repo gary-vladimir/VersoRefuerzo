@@ -10,6 +10,7 @@ import { GUIDE, type Grade } from "@/lib/i18n/guide";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ModeIcon, type ModeName } from "@/components/practice/ModeIcons";
 import { NavIcon } from "@/components/layout/NavIcons";
+import { VerseIcon } from "@/components/icons/VerseIcons";
 import {
   AlertCircle,
   BookSmall,
@@ -17,6 +18,7 @@ import {
   Check,
   Close,
   Flame,
+  Picture,
   Plus,
   Sparkles,
 } from "@/components/icons/UiIcons";
@@ -53,6 +55,9 @@ const LIBRARY_ICONS = [
   <NavIcon key="col" name="library" size={18} color="var(--c-indigo-700)" />,
   <BookSmall key="book" size={18} color="var(--c-indigo-700)" />,
   <Check key="sort" size={18} color="var(--c-indigo-700)" />,
+  <VerseIcon key="paths" id="mountain" size={18} color="var(--c-indigo-700)" />,
+  <NavIcon key="sky" name="sky" size={18} color="var(--c-indigo-700)" />,
+  <Picture key="images" size={18} color="var(--c-indigo-700)" />,
 ];
 
 export default async function GuidePage() {
