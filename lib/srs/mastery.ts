@@ -8,8 +8,8 @@
 
 import type { SrsState, PracticeSession } from "@/db/schema";
 
-type RecallMode = "classic" | "first_letter" | "typed";
-const RECALL_MODES: ReadonlySet<RecallMode> = new Set(["classic", "first_letter", "typed"]);
+type RecallMode = "classic" | "first_letter" | "typed" | "spoken";
+const RECALL_MODES: ReadonlySet<RecallMode> = new Set(["classic", "first_letter", "typed", "spoken"]);
 
 const UNAIDED_RECALL_WINDOW_DAYS = 30;
 
@@ -28,7 +28,7 @@ export type Status = "new" | "learning" | "mastered";
 export type MasteryInputs = {
   srs: SrsState;
   // The most recent unaided RECALL session on the verse (Classic, First-
-  // letter, or Typed) graded `Bien` or higher AND practiced on the full
+  // letter, Typed or Spoken) graded `Bien` or higher AND practiced on the full
   // verse (final chunk stage per §15.7), or null if none exists. Caller
   // computes this once per verse from the practice_sessions table via
   // findLastUnaidedRecall.

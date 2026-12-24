@@ -1,0 +1,97 @@
+/* Voice recitation, Fade and Listen. */
+
+/* --- Recitarlo --- */
+.vr-recite-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--c-soft);
+}
+.vr-recite-mic[data-live="true"] {
+  background: var(--brand-rose);
+  animation: vr-mic-pulse 1.6s ease-out infinite;
+}
+@keyframes vr-mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--card-rose-rgb) / 0.5); }
+  100% { box-shadow: 0 0 0 16px rgb(var(--card-rose-rgb) / 0); }
+}
+.vr-recite-verse {
+  margin: 0;
+  max-height: 46dvh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: #fff;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.85;
+}
+.vr-recite-word {
+  padding: 1px 3px;
+  border-radius: 6px;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+.vr-recite-word[data-state="hidden"] {
+  color: transparent;
+  background: var(--c-indigo-100);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vr-recite-word[data-state="heard"] {
+  color: var(--c-text);
+  animation: vr-word-lit 0.7s ease-out;
+}
+.vr-recite-word[data-state="missed"] {
+  color: var(--tag-red-fg);
+  background: var(--tag-red-bg);
+  text-decoration: underline wavy;
+  text-underline-offset: 3px;
+}
+@keyframes vr-word-lit {
+  0% { background: #fde68a; box-shadow: 0 0 18px 4px #fde68a; }
+  100% { background: transparent; box-shadow: 0 0 0 0 transparent; }
+}
+.vr-recite-actions {
+  display: flex;
+  gap: 10px;
+}
+.vr-recite-actions > * {
+  flex: 1;
+}
+.vr-recite-main,
+.vr-recite-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+.vr-recite-main {
+  color: #fff;
+  background: var(--brand-primary);
+}
+.vr-recite-quiet {
+  color: var(--c-text);
+  background: #fff;
+  box-shadow: var(--shadow-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-recite-mic,
+  .vr-recite-word {
+    animation: none !important;
+  }
+}

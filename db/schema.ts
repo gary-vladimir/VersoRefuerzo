@@ -169,9 +169,11 @@ export const PRACTICE_MODES = [
   "classic",
   "first_letter",
   "typed",
+  "spoken",
   "scramble",
   "match",
   "gap",
+  "fade",
 ] as const;
 export type PracticeMode = (typeof PRACTICE_MODES)[number];
 

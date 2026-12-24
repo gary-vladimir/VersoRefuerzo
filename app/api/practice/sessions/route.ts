@@ -51,6 +51,7 @@ const RECALL_MODES: ReadonlySet<PracticeMode> = new Set([
   "classic",
   "first_letter",
   "typed",
+  "spoken",
 ]);
 
 export async function POST(req: NextRequest) {

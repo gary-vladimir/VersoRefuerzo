@@ -10,10 +10,10 @@
 //   classic       → reference + icon + recite copy + Reveal + Escribirlo
 //   first_letter  → reference + first-letter rendering + Reveal
 //
-// Inside `classic`, tapping `Escribirlo` enters the typed sub-flow which
-// records its session row with `mode: 'typed'`. First-letter sessions
-// don't expose Escribirlo because the spec keeps typed-recall scoped to
-// the Classic flow.
+// Inside `classic`, tapping `Escribirlo` or `Recitarlo` enters a sub-flow
+// (typed or spoken recall) that records its session row with `mode: 'typed'`
+// or `mode: 'spoken'`. First-letter sessions expose neither because the spec
+// keeps typed-recall scoped to the Classic flow.
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -21,13 +21,16 @@ import { isCardColor, isVerseIcon, type CardColorId, type VerseIconId } from "@/
 import { formatDisplay } from "@/lib/bible/reference";
 import { firstLetterRender } from "@/lib/bible/tokenize";
 import { VerseIcon } from "@/components/icons/VerseIcons";
-import { Close, Eye, Pencil, Bulb } from "@/components/icons/UiIcons";
+import { Close, Eye, Mic, Pencil, Bulb } from "@/components/icons/UiIcons";
 import type { SrsState } from "@/db/schema";
 import { play } from "@/lib/sounds/player";
 import { QualityButtons } from "./QualityButtons";
 import { HintButton } from "./HintButton";
 import { SkipLink } from "./SkipLink";
 import { TypedRecall } from "./TypedRecall";
+import { SpokenRecall } from "./SpokenRecall";
+import { canListen } from "@/lib/speech/recognition";
+import { FEATURES } from "@/lib/i18n/features";
 import { T } from "@/lib/i18n/strings";
 import type { Quality } from "@/lib/srs/sm2";
 import { CornerLanguageToggle, MobileLanguageToggle } from "@/components/i18n/LanguageToggle";
@@ -105,11 +108,14 @@ export function ClassicSession({
   const [phase, setPhase] = useState<Phase>(
     initialQueue.length === 0 ? "done" : "front",
   );
-  // Whether the typed-recall sub-flow is active. Tracked separately from
-  // `phase` so the textarea + result stay mounted across the submit POST
-  // (otherwise a failed save unmounts the panel and the user loses what
-  // they typed).
-  const [typedActive, setTypedActive] = useState(false);
+  // Which recall sub-flow is open, if any. Tracked separately from `phase`
+  // so its panel stays mounted across the submit POST (otherwise a failed
+  // save unmounts it and the user loses what they typed or recited).
+  const [subFlow, setSubFlow] = useState<"typed" | "spoken" | null>(null);
+  // Only the browser knows whether it can listen, so the button appears
+  // after mount to keep the server and client HTML equal.
+  const [voiceReady, setVoiceReady] = useState(false);
+  useEffect(() => setVoiceReady(canListen()), []);
   const [hintShown, setHintShown] = useState(false);
   const [aloudTipOpen, setAloudTipOpen] = useState(showAloudTip);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -135,7 +141,7 @@ export function ClassicSession({
   // 1/3/4/5); S skips; Esc exits. Inert while typing or the tip is open.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (aloudTipOpen || typedActive) return;
+      if (aloudTipOpen || subFlow) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (phase === "submitting") return;
       const el = e.target as HTMLElement | null;
@@ -171,7 +177,7 @@ export function ClassicSession({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, typedActive, aloudTipOpen, pos, queue, hintShown]);
+  }, [phase, subFlow, aloudTipOpen, pos, queue, hintShown]);
 
   // Aloud-tip dialog: focus the OK button on open and close on Escape.
   useEffect(() => {
@@ -284,25 +290,25 @@ export function ClassicSession({
     setPhase("revealed");
   }
 
-  function enterTyped() {
+  function openSubFlow(which: "typed" | "spoken") {
     dismissAloudTip();
     setSubmitError(null);
-    setTypedActive(true);
+    setSubFlow(which);
   }
 
-  function exitTyped() {
+  function closeSubFlow() {
     setSubmitError(null);
-    setTypedActive(false);
+    setSubFlow(null);
   }
 
-  async function grade(q: Quality, modeOverride?: "typed") {
+  async function grade(q: Quality, modeOverride?: "typed" | "spoken") {
     if (!current || phase === "submitting") return;
     setSubmitError(null);
     setPhase("submitting");
     const durationMs = Date.now() - cardStartRef.current;
     const outcome = q >= 4 ? "correct" : q === 3 ? "partial" : "incorrect";
-    // Mode column on practice_sessions: typed sub-flow always logs as
-    // 'typed', otherwise we use the session-level mode (classic or
+    // Mode column on practice_sessions: the sub-flows log as
+    // 'typed' or 'spoken', otherwise we use the session-level mode (classic or
     // first_letter). Both classic and first_letter still apply the same
     // SM-2 update server-side because they're both RECALL.
     const apiMode = modeOverride ?? sessionMode;
@@ -333,10 +339,10 @@ export function ClassicSession({
     }
     if (!ok) {
       // Hold the user on this card with an error banner (M4 review #2).
-      // typedActive stays true so the textarea + result panel survive the
-      // failed POST.
+      // The sub-flow stays open so its result panel survives the failed
+      // POST.
       setSubmitError(t.saveFailed);
-      setPhase(typedActive ? "front" : "revealed");
+      setPhase(subFlow ? "front" : "revealed");
       return;
     }
     // §6.9 audio cues: pluck on a passing grade, thud on Otra vez.
@@ -353,7 +359,7 @@ export function ClassicSession({
       nextQueue = [...queue, { ...current, srsState: nextSrs ?? current.srsState }];
       setQueue(nextQueue);
     }
-    setTypedActive(false);
+    setSubFlow(null);
     advance(nextQueue.length);
   }
 
@@ -363,7 +369,7 @@ export function ClassicSession({
     } else {
       setPos(pos + 1);
       setPhase("front");
-      setTypedActive(false);
+      setSubFlow(null);
     }
   }
 
@@ -379,7 +385,7 @@ export function ClassicSession({
     setQueue(rest);
     // pos stays where it is; the next card slides in naturally.
     setPhase("front");
-    setTypedActive(false);
+    setSubFlow(null);
   }
 
   function exit() {
@@ -483,7 +489,7 @@ export function ClassicSession({
           }}
         />
 
-        {typedActive ? (
+        {subFlow ? (
           <div
             className="vr-card-rise"
             style={{
@@ -509,28 +515,41 @@ export function ClassicSession({
                 {submitError}
               </p>
             )}
-            <TypedRecall
-              canonicalText={current.chunk.text}
-              srs={current.srsState}
-              locale={locale}
-              disabled={phase === "submitting"}
-              onCancel={exitTyped}
-              onGrade={(q) => grade(q, "typed")}
-              strings={{
-                prompt: t.typedPrompt,
-                placeholder: t.typedPlaceholder,
-                submit: t.typedSubmit,
-                cancel: t.typedCancel,
-                yourEntry: t.typedYourEntry,
-                canonical: t.typedCanonical,
-                autoGraded: t.typedAutoGraded,
-                matchPercent: T[locale].typedMatchPercent,
-                again: t.again,
-                hard: t.hard,
-                good: t.good,
-                easy: t.easy,
-              }}
-            />
+            {subFlow === "spoken" ? (
+              <SpokenRecall
+                text={current.chunk.text}
+                version={current.version}
+                srs={current.srsState}
+                locale={locale}
+                disabled={phase === "submitting"}
+                gradeLabels={{ again: t.again, hard: t.hard, good: t.good, easy: t.easy }}
+                onCancel={closeSubFlow}
+                onGrade={(q) => grade(q, "spoken")}
+              />
+            ) : (
+              <TypedRecall
+                canonicalText={current.chunk.text}
+                srs={current.srsState}
+                locale={locale}
+                disabled={phase === "submitting"}
+                onCancel={closeSubFlow}
+                onGrade={(q) => grade(q, "typed")}
+                strings={{
+                  prompt: t.typedPrompt,
+                  placeholder: t.typedPlaceholder,
+                  submit: t.typedSubmit,
+                  cancel: t.typedCancel,
+                  yourEntry: t.typedYourEntry,
+                  canonical: t.typedCanonical,
+                  autoGraded: t.typedAutoGraded,
+                  matchPercent: T[locale].typedMatchPercent,
+                  again: t.again,
+                  hard: t.hard,
+                  good: t.good,
+                  easy: t.easy,
+                }}
+              />
+            )}
           </div>
         ) : (
           <div
@@ -764,7 +783,7 @@ export function ClassicSession({
       </section>
 
       <footer style={{ padding: "20px 16px max(32px, calc(20px + env(safe-area-inset-bottom)))" }}>
-        {typedActive ? null : phase === "front" ? (
+        {subFlow ? null : phase === "front" ? (
           <>
             <button
               type="button"
@@ -793,31 +812,26 @@ export function ClassicSession({
               <Eye size={20} /> {t.reveal}
             </button>
             {sessionMode === "classic" && (
-              <button
-                type="button"
-                onClick={enterTyped}
-                className="vr-press"
-                style={{
-                  width: "100%",
-                  height: 46,
-                  background: "#fff",
-                  color: "var(--c-indigo-700)",
-                  border: "none",
-                  borderRadius: "var(--r-full)",
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 700,
-                  fontSize: 14,
-                  cursor: "pointer",
-                  boxShadow: "var(--shadow-xs)",
-                  marginBottom: 12,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                }}
-              >
-                <Pencil size={16} /> {t.writeIt}
-              </button>
+              <div style={{ display: "flex", gap: 10, marginBottom: 12 }}>
+                {voiceReady && (
+                  <button
+                    type="button"
+                    onClick={() => openSubFlow("spoken")}
+                    className="vr-press"
+                    style={secondaryActionStyle}
+                  >
+                    <Mic size={17} /> {FEATURES[locale].recite.button}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => openSubFlow("typed")}
+                  className="vr-press"
+                  style={secondaryActionStyle}
+                >
+                  <Pencil size={16} /> {t.writeIt}
+                </button>
+              </div>
             )}
             <div style={{ textAlign: "center" }}>
               <SkipLink onSkip={skipCard} label={t.skip} />
@@ -930,3 +944,21 @@ export function ClassicSession({
     </main>
   );
 }
+
+const secondaryActionStyle: React.CSSProperties = {
+  flex: 1,
+  height: 46,
+  background: "#fff",
+  color: "var(--c-indigo-700)",
+  border: "none",
+  borderRadius: "var(--r-full)",
+  fontFamily: "var(--font-display)",
+  fontWeight: 700,
+  fontSize: 14,
+  cursor: "pointer",
+  boxShadow: "var(--shadow-xs)",
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 8,
+};
