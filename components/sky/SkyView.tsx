@@ -42,7 +42,8 @@ export function SkyView({ stars, constellations, locale }: Props) {
           activeConstellation={active}
           selection={selection}
           onSelect={select}
-          inset={230}
+          insetTop={88}
+          insetBottom={215}
         />
       </div>
 

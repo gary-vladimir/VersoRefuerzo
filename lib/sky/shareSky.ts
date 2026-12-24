@@ -22,6 +22,7 @@ export async function shareSky(
   drawSky(sky.getContext("2d")!, {
     width,
     height: width,
+    centerY: width / 2,
     radius: width / 2 - 40,
     view: FULL_VIEW,
     stars,

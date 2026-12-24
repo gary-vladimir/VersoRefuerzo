@@ -18,6 +18,9 @@ export type Selection = { kind: "star"; id: string } | { kind: "chapter"; index:
 export type Scene = {
   width: number;
   height: number;
+  // Where the middle of the view lands vertically: the center of the canvas,
+  // or of the part that overlays leave free.
+  centerY: number;
   // Galaxy radius in pixels at scale 1.
   radius: number;
   view: View;
@@ -63,19 +66,21 @@ const BOOK_NAMES_FROM = 1.7;
 const STAR_NAMES_FROM = 2.6;
 const CHAPTER_NUMBERS_FROM = 5;
 
-export function toScreen(scene: Pick<Scene, "width" | "height" | "radius" | "view">, x: number, y: number) {
+type Camera = Pick<Scene, "width" | "centerY" | "radius" | "view">;
+
+export function toScreen(scene: Camera, x: number, y: number) {
   const k = scene.radius * scene.view.scale;
   return {
     x: scene.width / 2 + (x - scene.view.x) * k,
-    y: scene.height / 2 + (y - scene.view.y) * k,
+    y: scene.centerY + (y - scene.view.y) * k,
   };
 }
 
-export function toSky(scene: Pick<Scene, "width" | "height" | "radius" | "view">, px: number, py: number) {
+export function toSky(scene: Camera, px: number, py: number) {
   const k = scene.radius * scene.view.scale;
   return {
     x: (px - scene.width / 2) / k + scene.view.x,
-    y: (py - scene.height / 2) / k + scene.view.y,
+    y: (py - scene.centerY) / k + scene.view.y,
   };
 }
 

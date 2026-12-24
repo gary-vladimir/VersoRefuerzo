@@ -109,7 +109,7 @@ export function SpokenRecall({
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
           <span
             className="vr-count-pop"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, whiteSpace: "nowrap" }}
           >
             {t.result(Math.round(ratio * 100))}
           </span>
