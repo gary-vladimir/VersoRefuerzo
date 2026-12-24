@@ -79,6 +79,10 @@
   font-size: 14px;
   font-weight: 700;
 }
+.vr-btn-main:disabled,
+.vr-btn-quiet:disabled {
+  opacity: 0.6;
+}
 .vr-btn-main {
   color: #fff;
   background: var(--brand-primary);

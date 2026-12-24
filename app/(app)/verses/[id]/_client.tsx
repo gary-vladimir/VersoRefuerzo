@@ -6,7 +6,7 @@
 // 'classic'), so SRS state and streak update consistently regardless of
 // whether the user is in a session or browsing a single card from Library.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { isCardColor, isVerseIcon, COLLECTION_COLORS } from "@/lib/catalog";
@@ -46,6 +46,8 @@ type Strings = {
   graded: string;
 };
 
+type LoadedText = { text: string; copyright: string | null };
+
 type CollectionLink = { id: string; name: string; colorKey: string };
 
 type Props = {
@@ -69,8 +71,13 @@ export function CardViewClient({
   const toast = useToast();
   const [revealed, setRevealed] = useState(false);
   const [hintShown, setHintShown] = useState(false);
-  const [text, setText] = useState<string | null>(initialText);
+  const [loaded, setLoaded] = useState<LoadedText | null>(
+    initialText ? { text: initialText, copyright: copyrightAttribution } : null,
+  );
+  const text = loaded?.text ?? null;
   const [textLoading, setTextLoading] = useState(false);
+  // The request under way, shared by everyone who needs the text meanwhile.
+  const pendingText = useRef<Promise<LoadedText | null> | null>(null);
   const [grading, setGrading] = useState(false);
   const [gradeError, setGradeError] = useState<string | null>(null);
   const [graded, setGraded] = useState(false);
@@ -84,17 +91,25 @@ export function CardViewClient({
   const refDisplay = formatDisplay(verse.canonicalRef, locale);
   const masteryPct = Math.round((verse.mastery ?? 0) * 100);
 
-  async function ensureText(): Promise<string | null> {
-    if (text || textLoading) return text;
+  function ensureText(): Promise<LoadedText | null> {
+    if (loaded) return Promise.resolve(loaded);
+    pendingText.current ??= fetchText().finally(() => {
+      pendingText.current = null;
+    });
+    return pendingText.current;
+  }
+
+  async function fetchText(): Promise<LoadedText | null> {
     setTextLoading(true);
     try {
       const res = await fetch(
         `/api/bible/text?ref=${encodeURIComponent(verse.canonicalRef)}&version=${encodeURIComponent(verse.version)}`,
       );
       if (res.ok) {
-        const j = (await res.json()) as { text: string };
-        setText(j.text);
-        return j.text;
+        const j = (await res.json()) as { text: string; copyrightAttribution: string | null };
+        const fetched = { text: j.text, copyright: j.copyrightAttribution };
+        setLoaded(fetched);
+        return fetched;
       }
       return null;
     } catch {
@@ -105,8 +120,8 @@ export function CardViewClient({
   }
 
   async function openArt() {
-    const verseText = await ensureText();
-    if (!verseText) {
+    const source = await ensureText();
+    if (!source) {
       toast.show({ message: FEATURES[locale].art.failed });
       return;
     }
@@ -114,9 +129,9 @@ export function CardViewClient({
       canonicalRef: verse.canonicalRef,
       label: refDisplay,
       version: verse.version,
-      text: verseText,
+      text: source.text,
       color,
-      copyright: copyrightAttribution,
+      copyright: source.copyright,
     });
   }
 
@@ -292,7 +307,7 @@ export function CardViewClient({
               hintShown={hintShown}
               hintLabel={t.hint}
               loadingLabel={t.loading}
-              copyright={copyrightAttribution ?? t.copyrightFallback}
+              copyright={loaded?.copyright ?? t.copyrightFallback}
             />
           </div>
         </button>

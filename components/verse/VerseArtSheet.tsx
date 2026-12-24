@@ -28,6 +28,8 @@ export function VerseArtSheet({ verse, icon, locale, onClose }: Props) {
   const [format, setFormat] = useState<ArtFormat>("wallpaper");
   const [content, setContent] = useState<"full" | "letters">("full");
   const [failed, setFailed] = useState(false);
+  // Whether the canvas holds the picture for the current choices.
+  const [drawn, setDrawn] = useState(false);
   const [canShare, setCanShare] = useState(false);
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export function VerseArtSheet({ verse, icon, locale, onClose }: Props) {
 
   useEffect(() => {
     let stale = false;
+    setDrawn(false);
     const dialog = dialogRef.current!;
     // Drawn aside and copied when ready, so a quick second choice cannot be
     // painted over by the first.
@@ -60,6 +63,7 @@ export function VerseArtSheet({ verse, icon, locale, onClose }: Props) {
         canvas.height = draft.height;
         canvas.getContext("2d")!.drawImage(draft, 0, 0);
         setFailed(false);
+        setDrawn(true);
       },
       () => !stale && setFailed(true),
     );
@@ -112,12 +116,18 @@ export function VerseArtSheet({ verse, icon, locale, onClose }: Props) {
           <button
             type="button"
             onClick={() => send(downloadCanvas)}
+            disabled={!drawn}
             className={`vr-press ${canShare ? "vr-btn-quiet" : "vr-btn-main"}`}
           >
             {t.download}
           </button>
           {canShare && (
-            <button type="button" onClick={() => send(shareCanvas)} className="vr-press vr-btn-main">
+            <button
+              type="button"
+              onClick={() => send(shareCanvas)}
+              disabled={!drawn}
+              className="vr-press vr-btn-main"
+            >
               <Share size={16} /> {t.share}
             </button>
           )}

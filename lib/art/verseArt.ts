@@ -69,7 +69,9 @@ export async function drawVerseArt(
     },
     verse.text,
     { width: WIDTH - MARGIN * 2, height: bottom - top - ICON - 170 },
-    { max: 84, min: 22, lineHeight: LINE_HEIGHT },
+    // Small enough for a whole chapter: a text that did not fit would run
+    // over the citation and the publisher's notice.
+    { max: 84, min: 6, lineHeight: LINE_HEIGHT },
   );
 
   // Icon, verse and citation form one block, centered in the band.
