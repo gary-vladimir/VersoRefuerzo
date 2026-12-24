@@ -19,27 +19,26 @@ use an in-memory fake (`tests/helpers/fakeDb.ts`).
 | Area | Suites |
 | --- | --- |
 | Scheduler | `sm2`, `queue`, `chunk`, `cloze`, `mastery`, `streak` |
-| Catalog | `catalog` (default version per language) |
-| Bible text | `reference` (parsing and Bible order), `groups` (book groups), `text` (cleanup), `tokenize`, `compare` (typed answers), `defaults` |
-| Practice | `source` (source pools), `scramble`, `fade`, `focus` (tab bar hidden in sessions) |
-| Voice | `speech` (matching spoken words to the verse), `recognition` (starting and stopping the microphone), `reading` (how citations are said, cutting long texts, pauses) |
-| Sky, paths and images | `sky` (layout, stars, memory estimate), `paths` (catalog and its route), `fitText` |
+| Bible text | `reference` (parsing and Bible order), `groups`, `text`, `tokenize`, `compare` (typed answers), `defaults`, `catalog` (default version per language) |
+| Practice | `source` (which verses), `scramble`, `fade`, `focus` (tab bar hidden in sessions) |
+| Voice | `speech` (matching spoken words), `recognition` (the microphone), `reading` (saying citations, cutting long texts, pauses) |
+| Universe, paths and images | `sky` (layout, stars, memory estimate), `paths` (catalog and its route), `fitText` |
 | API routes | `practiceSessions.route`, `statsHome.route`, `me.route` |
 | Other | `validation` (Zod schemas), `sounds`, `sanity` |
 
 **CI.** `.github/workflows/ci.yml` runs on every push and pull request:
-migration check, lint, tests, production build and typecheck. Run the same
-checks locally before pushing:
-
-```bash
-pnpm check:migrations && pnpm lint && pnpm test && pnpm typecheck && pnpm build
-```
+migration check, lint, tests, production build and typecheck. The command to
+run the same checks locally is in
+[DEVELOPMENT.md](DEVELOPMENT.md#8-common-changes). The build downloads Google
+Fonts, and now and then that download fails on GitHub: run the job again.
 
 ## Manual test plan
 
 Run these against `pnpm dev` (see [DEVELOPMENT.md](DEVELOPMENT.md)) or the
 live site. Each section takes one to three minutes. Use a test account, or
 delete what you add afterwards.
+
+In a hurry, or after a deploy: sections 3, 4, 6 and 9 cover the core.
 
 ### 1. Language before signing in
 
@@ -52,7 +51,7 @@ delete what you add afterwards.
 4. Switch back to **ES** from the sidebar (desktop) or any screen header
    (phone), sign out, and the login screen is in Spanish.
 
-### 1b. Sign in
+### 2. Sign in
 
 1. Open the app in a private window. You land on `/login`, a dark night
    gradient screen with **Continuar con Google**.
@@ -63,16 +62,16 @@ delete what you add afterwards.
 4. On a phone, sign-in uses a full-page redirect instead of a popup and
    returns you to Home.
 
-### 2. Home and the guide
+### 3. Home and the guide
 
 1. Home greets you by first name and shows the **Cómo funciona** card with
    three steps.
 2. **Ver la guía** opens `/guide`: an intro, three steps, the four grades,
-   the practice modes, library tips.
+   the seven practice modes and library tips.
 3. **Entendido** (or the X) hides the card, and it stays hidden after a
    reload. The guide is still reachable from the profile sheet.
 
-### 3. Add a verse
+### 4. Add a verse
 
 1. Tap **Agregar verso** (sidebar on desktop, `+` button on phones).
 2. The form opens with a short explanation and the label **Cita bíblica a
@@ -86,14 +85,14 @@ delete what you add afterwards.
    changes to **NIV · New International Version**, the citation you typed is
    kept, and the preview shows the English text. Back in **ES**, a new form
    starts on NBLA again (or on the last Spanish version you saved with).
-5. Type something that is not a single verse, such as `Juan` or `hola`: no green check,
-   no preview, the save button stays disabled.
+5. Type something that is not a verse, such as `Juan` or `hola`: no green
+   check, no preview, and the save button stays disabled.
 6. Pick a color and icon, add a hint, save. The verse appears on Home and in
    the Library.
 7. Open the verse: the card shows the icon and citation. Flip it to see the
    text and copyright.
 
-### 4. Library
+### 5. Library
 
 1. *Biblioteca → Colecciones*: tap **Nueva colección**, create `Promesas`.
    It opens the collection form, not the New Verse form.
@@ -108,7 +107,7 @@ delete what you add afterwards.
 6. Delete a verse: a toast offers **Deshacer** for 5 seconds. Undo brings it
    back; without undo it stays gone after a reload.
 
-### 5. Classic practice
+### 6. Classic practice
 
 1. With a few verses added, Home reads "N versos para hoy". Tap it.
 2. The first time, a tip suggests reciting out loud.
@@ -118,7 +117,7 @@ delete what you add afterwards.
 4. Grade **Otra vez**: the card comes back later in the same session.
 5. Finish the queue: a summary screen appears, and Home's streak reads 1
    (or one more than before).
-6. Tap **Recitarlo** (Chrome, Edge or Safari) and allow the microphone. Say
+6. On another card, tap **Recitarlo** (Chrome, Edge or Safari) and allow the microphone. Say
    the verse: each word appears as it is heard, and it finishes on its own
    when all of them are in. Skip a word on purpose and tap **Terminar**: it
    is marked in red and a grade is suggested. Deny the microphone: a message
@@ -130,7 +129,7 @@ delete what you add afterwards.
    button is visible without scrolling. The X at the top leaves the
    session.
 
-### 6. Choosing what to practice
+### 7. Choosing what to practice
 
 1. *Practicar* shows **Practicar desde**: Todos, Colección, Personalizar.
 2. **Colección** lists your collections and the automatic book groups. Pick
@@ -145,7 +144,7 @@ delete what you add afterwards.
 6. From a collection's page, **Practicar esta colección** starts a scoped
    Classic session.
 
-### 7. The other modes
+### 8. The other modes
 
 - **Primera letra.** The verse shows only first letters with punctuation
   kept. Reveal and grade as in Classic.
@@ -155,7 +154,7 @@ delete what you add afterwards.
 - **Empareja versos.** Match citations with hints or opening words. Each
   match is recorded. If text is used as a hint, a copyright line appears.
 - **Completa el verso.** Choose the missing word among four. The number of
-  blanks grows with practice; past half the words it counts as recall.
+  blanks grows with practice; from half the words on it counts as recall.
 - **Desvanecer.** Opens your least practiced verse. Each tap on **Borrar más
   palabras** hides a quarter more. Tap a blank to peek. At the end,
   **Recitarlo ahora** opens that verse in Clásico and **Otro verso** brings
@@ -165,11 +164,12 @@ delete what you add afterwards.
   continues where it was), next, **Repetir verso**, the speed and the voice.
   With a collection selected, the verses come in Bible order.
 
-### 7b. Mi verso universo
+### 9. Mi verso universo
 
-1. Open **Mi verso universo** (**Mi universo** in the phone tab bar). The chapters appear from the center out and then your
-   stars, in the order you added them. A verse never practiced is an empty
-   ring; one that is due pulses.
+1. Open **Mi verso universo** (**Mi universo** in the phone tab bar). The
+   chapters appear from the center out and then your stars, in the order you
+   added them. A verse never practiced is an empty ring; one that is due
+   pulses.
 2. Drag, pinch or use the wheel; zooming in shows book names, then chapter
    numbers. Tap a star for its memory and text, and an empty point to add a
    verse from that chapter. With the keyboard, the arrows go from star to
@@ -177,10 +177,10 @@ delete what you add afterwards.
 3. Tap a collection: the camera frames its constellation.
 4. The share button creates a picture. On desktop it is downloaded.
 5. Practice a faded verse and come back: its star is bright again.
-6. Home shows a small version of the sky with the new, learning and mastered
+6. Home shows a small version of it with the new, learning and mastered
    counts.
 
-### 7c. Paths
+### 10. Paths
 
 1. Home → **Caminos** → **Empezar camino** on any path. A toast says how many
    verses were added and the card shows them as yours.
@@ -190,16 +190,16 @@ delete what you add afterwards.
 4. Delete one of the verses and return: the path offers to add only that one.
 5. A new account sees **Explorar caminos** on the onboarding screen.
 
-### 7d. Verse images
+### 11. Verse images
 
 1. On a verse card tap **Crear imagen**. Switch style, format and text; the
    preview follows. In **Noche** the bright star is the chapter's real place
-   in the sky.
+   in the universe.
 2. Download it, and on a phone share it. The picture carries the version and
    the copyright line.
 3. Set a **Primeras letras** wallpaper: the clock does not cover the verse.
 
-### 8. Profile sheet
+### 12. Profile sheet
 
 1. Tap your avatar (or the user card in the desktop sidebar).
 2. Switch **ES / EN**: the interface changes language without a reload.
@@ -209,7 +209,7 @@ delete what you add afterwards.
 4. **Cómo funciona** opens the guide.
 5. **Cerrar sesión** returns to `/login`. Signing in again skips onboarding.
 
-### 9. Responsive layout and accessibility
+### 13. Responsive layout and accessibility
 
 1. At 375px wide: bottom tab bar, `+` button, no sidebar. At 1280px: sidebar
    with **Agregar verso**, no tab bar, no `+` button. Nothing overlaps at
@@ -219,7 +219,7 @@ delete what you add afterwards.
 3. With a dark-mode browser extension active, the site keeps its light
    design.
 
-### 10. Errors
+### 14. Errors
 
 1. Visit a route that does not exist: a "No encontramos esta página" card
    with a link home.
@@ -228,7 +228,7 @@ delete what you add afterwards.
 3. With network throttling, navigating between tabs shows a skeleton
    instead of freezing.
 
-### 11. Account deletion
+### 15. Account deletion
 
 1. Profile sheet → **Borrar cuenta** → confirm. You land on `/login`.
 2. Sign in again with the same account: the library is empty and Home shows
