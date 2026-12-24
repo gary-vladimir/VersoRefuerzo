@@ -137,7 +137,7 @@ export default async function Home() {
             <div
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 22,
                 color: "var(--c-text)",
                 letterSpacing: "-0.5px",
@@ -251,7 +251,7 @@ export default async function Home() {
             <div
               style={{
                 fontSize: 11,
-                fontWeight: 800,
+                fontWeight: 700,
                 color: "var(--c-muted)",
                 letterSpacing: 0.6,
                 textTransform: "uppercase",
@@ -324,7 +324,7 @@ export default async function Home() {
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 28,
           textDecoration: "none",
           boxShadow:
@@ -371,7 +371,7 @@ function EmptyHero({ body, cta, href }: { body: string; cta: string; href: Route
           background: "var(--brand-primary)",
           color: "#fff",
           fontFamily: "var(--font-display)",
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: 13,
           textDecoration: "none",
           boxShadow: "0 8px 20px rgb(var(--card-indigo-rgb) / 0.35)",

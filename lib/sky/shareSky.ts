@@ -46,7 +46,7 @@ export async function shareSky(
   ctx.drawImage(sky, 0, 40);
   ctx.textAlign = "center";
   ctx.fillStyle = "#fff";
-  ctx.font = `800 62px ${font}`;
+  ctx.font = `700 62px ${font}`;
   ctx.fillText(t.shareLine(skyTotals(stars).lit), width / 2, 1192, width - 100);
   ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.font = `600 32px ${font}`;

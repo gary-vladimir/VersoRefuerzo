@@ -233,7 +233,7 @@ export function ProfileSheet({ user, open, onClose }: Props) {
               id="vr-profile-title"
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 16,
                 color: "var(--c-text)",
                 letterSpacing: "-0.2px",
@@ -263,7 +263,7 @@ export function ProfileSheet({ user, open, onClose }: Props) {
               alignItems: "center",
               gap: 6,
               fontSize: 13,
-              fontWeight: 700,
+              fontWeight: 600,
               color: "var(--c-text)",
             }}
           >
@@ -471,7 +471,7 @@ function Toggle({
               background: sel ? "#fff" : "transparent",
               color: sel ? "var(--c-text)" : "var(--c-muted)",
               fontFamily: "var(--font-display)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 12,
               cursor: disabled ? "wait" : "pointer",
               boxShadow: sel ? "var(--shadow-xs)" : "none",
@@ -538,7 +538,7 @@ const primaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "12px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };
@@ -550,7 +550,7 @@ const secondaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "12px 14px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
   boxShadow: "var(--shadow-xs)",
@@ -570,7 +570,7 @@ const destructiveActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "11px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };

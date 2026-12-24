@@ -226,7 +226,7 @@ export function FillTheGap({
             <div
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 16,
               }}
             >
@@ -239,7 +239,7 @@ export function FillTheGap({
                 marginTop: 2,
                 letterSpacing: 0.6,
                 textTransform: "uppercase",
-                fontWeight: 700,
+                fontWeight: 600,
               }}
             >
               {verse.version}
@@ -256,7 +256,7 @@ export function FillTheGap({
             gap: 6,
             boxShadow: "var(--shadow-xs)",
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 13,
             color: "var(--c-text)",
           }}
@@ -329,7 +329,7 @@ export function FillTheGap({
                   : isActive
                     ? "var(--c-indigo-700)"
                     : "var(--c-soft)",
-                fontWeight: 700,
+                fontWeight: 600,
                 margin: "0 1px",
                 transition: "background .25s",
               }}
@@ -397,7 +397,7 @@ export function FillTheGap({
             style={{
               margin: "0 0 12px",
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 18,
               color:
                 done === "win" ? "var(--c-emerald-500)" : "var(--c-rose-500)",
@@ -423,7 +423,7 @@ export function FillTheGap({
               style={{
                 margin: "0 0 12px",
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "#B91C1C",
               }}
             >
@@ -511,7 +511,7 @@ const optionButtonStyle: React.CSSProperties = {
   minHeight: 50,
   borderRadius: "var(--r-xl)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 15,
   color: "var(--c-text)",
   boxShadow: "var(--shadow-sm)",
@@ -525,7 +525,7 @@ const hintButtonStyle: React.CSSProperties = {
   padding: "10px 14px",
   borderRadius: "var(--r-full)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 13,
   cursor: "pointer",
   boxShadow: "var(--shadow-xs)",
@@ -538,7 +538,7 @@ const primaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };
@@ -550,7 +550,7 @@ const secondaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   display: "inline-block",
 };

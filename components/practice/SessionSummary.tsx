@@ -119,7 +119,7 @@ export function SessionSummary({
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 28,
             letterSpacing: "-0.6px",
           }}
@@ -151,7 +151,7 @@ export function SessionSummary({
               borderRadius: 999,
               background: "rgba(251,191,36,0.18)",
               color: "var(--c-amber-400)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 13,
             }}
           >
@@ -183,7 +183,7 @@ export function SessionSummary({
             padding: "14px 22px",
             textAlign: "center",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 15,
           }}
         >
@@ -221,7 +221,7 @@ function Stat({ label, value }: { label: string; value: string }) {
     >
       <div
         className="vr-count-pop"
-        style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22 }}
+        style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22 }}
       >
         {value}
       </div>

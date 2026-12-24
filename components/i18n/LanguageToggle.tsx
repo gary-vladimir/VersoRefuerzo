@@ -113,7 +113,7 @@ export function LanguageToggle({ tone = "light" }: { tone?: "light" | "dark" }) 
                   ? "rgba(255,255,255,0.78)"
                   : "var(--c-muted)",
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 11,
               letterSpacing: 0.4,
               cursor: "pointer",

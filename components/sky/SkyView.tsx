@@ -1,6 +1,6 @@
 "use client";
 
-// "Tu cielo", full screen: the canvas plus what floats over it. Header with
+// "Mi verso universo", full screen: the canvas plus what floats over it. Header with
 // totals, constellation chips (one per collection), camera buttons, and a
 // panel that explains whatever is selected.
 
@@ -55,7 +55,7 @@ export function SkyView({ stars, constellations, locale }: Props) {
               style={{
                 margin: 0,
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 26,
                 letterSpacing: "-0.6px",
               }}
@@ -125,7 +125,7 @@ export function SkyView({ stars, constellations, locale }: Props) {
               <div
                 style={{
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: star.isDue ? "var(--c-amber-400)" : "var(--c-indigo-200)",
                 }}
               >
@@ -220,7 +220,7 @@ function PanelTitle({
           flex: 1,
           margin: 0,
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 17,
           letterSpacing: "-0.3px",
         }}

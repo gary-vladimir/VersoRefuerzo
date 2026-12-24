@@ -90,7 +90,7 @@ export function TodayCTA({ dueToday, sample, primaryLine, secondaryLine }: Props
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 17,
             letterSpacing: "-0.3px",
           }}
@@ -112,7 +112,7 @@ export function TodayCTA({ dueToday, sample, primaryLine, secondaryLine }: Props
           justifyContent: "center",
           boxShadow: "0 6px 14px rgba(0,0,0,0.15)",
           flexShrink: 0,
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 18,
         }}
       >

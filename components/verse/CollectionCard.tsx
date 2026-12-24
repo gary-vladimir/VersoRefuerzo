@@ -107,7 +107,7 @@ export function CollectionCard({
       <div
         style={{
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 16,
           color: "var(--c-text)",
           position: "relative",
@@ -148,7 +148,7 @@ export function CollectionCard({
             padding: "3px 8px",
             borderRadius: 999,
             fontSize: 10,
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           <span

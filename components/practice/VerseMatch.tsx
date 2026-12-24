@@ -233,7 +233,7 @@ export function VerseMatch({ verses, seed, locale, strings: t }: Props) {
               gap: 6,
               boxShadow: "var(--shadow-xs)",
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 13,
               color: "var(--c-text)",
             }}
@@ -313,7 +313,7 @@ export function VerseMatch({ verses, seed, locale, strings: t }: Props) {
                   style={{
                     display: "block",
                     fontFamily: "var(--font-display)",
-                    fontWeight: 800,
+                    fontWeight: 700,
                     fontSize: 13,
                     letterSpacing: "-0.2px",
                     color: "var(--c-text)",
@@ -327,7 +327,7 @@ export function VerseMatch({ verses, seed, locale, strings: t }: Props) {
                   style={{
                     display: "block",
                     fontSize: 9,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     letterSpacing: 0.6,
                     color: "var(--c-muted)",
                     textTransform: "uppercase",
@@ -395,7 +395,7 @@ export function VerseMatch({ verses, seed, locale, strings: t }: Props) {
             style={{
               margin: "0 0 12px",
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 18,
               color: done === "win" ? "var(--c-emerald-500)" : "var(--c-rose-500)",
             }}
@@ -420,7 +420,7 @@ export function VerseMatch({ verses, seed, locale, strings: t }: Props) {
               style={{
                 margin: "0 0 12px",
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "#B91C1C",
               }}
             >
@@ -510,7 +510,7 @@ const iconButtonStyle: React.CSSProperties = {
 
 const columnHeaderStyle: React.CSSProperties = {
   fontSize: 10,
-  fontWeight: 800,
+  fontWeight: 700,
   color: "var(--c-muted)",
   letterSpacing: 0.6,
   textTransform: "uppercase",
@@ -533,7 +533,7 @@ const primaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };
@@ -545,7 +545,7 @@ const secondaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   display: "inline-block",
 };

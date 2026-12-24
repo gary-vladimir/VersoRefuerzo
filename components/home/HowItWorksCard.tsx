@@ -85,7 +85,7 @@ export function HowItWorksCard({ strings: t }: { strings: Strings }) {
         style={{
           margin: "0 0 12px",
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 16,
           color: "var(--c-text)",
         }}
@@ -121,7 +121,7 @@ export function HowItWorksCard({ strings: t }: { strings: Strings }) {
               {STEP_ICONS[i]}
             </span>
             <span style={{ fontSize: 13, fontWeight: 600, color: "var(--c-text)", lineHeight: 1.35 }}>
-              <span style={{ color: "var(--c-indigo-700)", fontWeight: 800 }}>{i + 1}.</span> {step}
+              <span style={{ color: "var(--c-indigo-700)", fontWeight: 700 }}>{i + 1}.</span> {step}
             </span>
           </li>
         ))}
@@ -137,7 +137,7 @@ export function HowItWorksCard({ strings: t }: { strings: Strings }) {
             background: "var(--brand-primary)",
             color: "#fff",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             textDecoration: "none",
             boxShadow: "0 6px 16px rgb(var(--card-indigo-rgb) / 0.3)",
@@ -156,7 +156,7 @@ export function HowItWorksCard({ strings: t }: { strings: Strings }) {
             background: "rgba(255,255,255,0.8)",
             color: "var(--c-text)",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             cursor: "pointer",
           }}

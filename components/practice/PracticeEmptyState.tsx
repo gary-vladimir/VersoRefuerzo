@@ -58,7 +58,7 @@ export function PracticeEmptyState({ message, ctaLabel, ctaHref }: Props) {
             borderRadius: "var(--r-full)",
             padding: "10px 18px",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 14,
           }}
         >

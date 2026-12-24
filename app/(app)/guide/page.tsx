@@ -80,7 +80,7 @@ export default async function GuidePage() {
               style={{
                 margin: 0,
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 26,
                 letterSpacing: "-0.6px",
                 color: "var(--c-text)",
@@ -140,7 +140,7 @@ export default async function GuidePage() {
               style={{
                 margin: 0,
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 19,
                 letterSpacing: "-0.3px",
                 lineHeight: 1.2,
@@ -186,7 +186,7 @@ export default async function GuidePage() {
                       background: "#fff",
                       color: "var(--c-text)",
                       fontSize: 11,
-                      fontWeight: 800,
+                      fontWeight: 700,
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -337,7 +337,7 @@ function Section({
         style={{
           margin: "0 0 4px",
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 18,
           letterSpacing: "-0.3px",
           color: "var(--c-text)",
@@ -389,7 +389,7 @@ const cardStyle: React.CSSProperties = {
 const cardTitleStyle: React.CSSProperties = {
   margin: "0 0 3px",
   fontFamily: "var(--font-display)",
-  fontWeight: 800,
+  fontWeight: 700,
   fontSize: 15,
   color: "var(--c-text)",
 };
@@ -407,7 +407,7 @@ const primaryCta: React.CSSProperties = {
   background: "var(--brand-primary)",
   color: "#fff",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   textDecoration: "none",
   boxShadow: "0 8px 20px rgb(var(--card-indigo-rgb) / 0.35)",
@@ -419,7 +419,7 @@ const secondaryCta: React.CSSProperties = {
   background: "#fff",
   color: "var(--c-text)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   textDecoration: "none",
   boxShadow: "inset 0 0 0 1.5px var(--c-line)",

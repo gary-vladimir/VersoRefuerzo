@@ -94,7 +94,7 @@ export function QualityButtons({
             <div
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 12,
                 color: "var(--c-text)",
                 marginTop: 4,

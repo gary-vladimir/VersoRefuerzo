@@ -36,7 +36,7 @@ export function StreakChip({ current, ariaLabel }: Props) {
       <span
         style={{
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 13,
           color: inactive ? "var(--c-soft)" : "#92400E",
         }}

@@ -1,6 +1,6 @@
 "use client";
 
-// Home's window into "Tu cielo": a small live preview of the galaxy with the
+// Home's window into "Mi verso universo": a small live preview of the galaxy with the
 // new / learning / mastered counts, leading to the full view.
 
 import Link from "next/link";
@@ -39,7 +39,7 @@ export function SkyCard({ stars, constellations, counts, locale }: Props) {
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 19,
             letterSpacing: "-0.4px",
           }}
@@ -52,13 +52,13 @@ export function SkyCard({ stars, constellations, counts, locale }: Props) {
         <dl style={{ display: "flex", gap: 14, margin: "14px 0 12px" }}>
           {stats.map((s) => (
             <div key={s.label} style={{ display: "flex", flexDirection: "column-reverse" }}>
-              <dt style={{ fontSize: 9.5, fontWeight: 700, color: "rgba(255,255,255,0.66)" }}>{s.label}</dt>
+              <dt style={{ fontSize: 9.5, fontWeight: 600, color: "rgba(255,255,255,0.66)" }}>{s.label}</dt>
               <dd
                 className="vr-count-pop"
                 style={{
                   margin: 0,
                   fontFamily: "var(--font-display)",
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: 22,
                   lineHeight: 1.1,
                   color: s.color,
@@ -70,7 +70,7 @@ export function SkyCard({ stars, constellations, counts, locale }: Props) {
           ))}
         </dl>
         <span
-          style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12.5, fontWeight: 700 }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12.5, fontWeight: 600 }}
         >
           {sky.homeCta} <Chevron size={14} strokeWidth={2.6} />
         </span>

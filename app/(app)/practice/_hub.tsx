@@ -154,7 +154,7 @@ export function PracticeHub({
             background: "var(--brand-primary)",
             color: "#fff",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             textDecoration: "none",
             boxShadow: "0 8px 20px rgb(var(--card-indigo-rgb) / 0.35)",
@@ -188,7 +188,7 @@ export function PracticeHub({
           <div
             style={{
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: "0.6px",
               textTransform: "uppercase",
               color: "var(--c-muted)",
@@ -222,7 +222,7 @@ export function PracticeHub({
                   borderRadius: "var(--r-full)",
                   padding: "8px 10px",
                   fontFamily: "var(--font-display)",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontSize: 13,
                   cursor: "pointer",
                 }}
@@ -318,7 +318,7 @@ export function PracticeHub({
                         padding: 0,
                         color: "var(--c-indigo-700)",
                         fontSize: 12,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         cursor: "pointer",
                       }}
                     >
@@ -524,7 +524,7 @@ function ModeTile({
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 16,
             color: "var(--c-text)",
             letterSpacing: "-0.2px",

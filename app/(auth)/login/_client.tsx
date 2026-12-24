@@ -216,7 +216,7 @@ export default function LoginClient() {
         className="vr-fade-up"
         style={{
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 40,
           letterSpacing: "-1.2px",
           margin: 0,

@@ -101,7 +101,7 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
             <span
               style={{
                 fontSize: 10,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: 0.3,
               }}
             >

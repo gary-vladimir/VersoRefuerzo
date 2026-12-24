@@ -252,7 +252,7 @@ function label(
   size: number,
   color: string,
 ) {
-  ctx.font = `700 ${size}px ${font}`;
+  ctx.font = `600 ${size}px ${font}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineWidth = size / 3.5;

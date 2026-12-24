@@ -279,7 +279,7 @@ export function VerseForm({
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 16,
             letterSpacing: "-0.2px",
             color: "var(--c-text)",
@@ -357,7 +357,7 @@ export function VerseForm({
             {msg.intro}{" "}
             <Link
               href="/guide"
-              style={{ color: `var(--card-${color}-solid)`, fontWeight: 700, textDecoration: "underline" }}
+              style={{ color: `var(--card-${color}-solid)`, fontWeight: 600, textDecoration: "underline" }}
             >
               {msg.guideLink}
             </Link>
@@ -394,7 +394,7 @@ export function VerseForm({
                 border: "none",
                 fontSize: 16,
                 fontFamily: "var(--font-display)",
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "var(--c-text)",
                 background: "transparent",
               }}
@@ -459,7 +459,7 @@ export function VerseForm({
                   background: "#fff",
                   boxShadow: "inset 0 0 0 1.5px var(--c-line)",
                   fontFamily: "var(--font-display)",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontSize: 15,
                   color: "var(--c-text)",
                   cursor: "pointer",
@@ -537,7 +537,7 @@ export function VerseForm({
               <span
                 style={{
                   fontSize: 11,
-                  fontWeight: 800,
+                  fontWeight: 700,
                   letterSpacing: "0.6px",
                   textTransform: "uppercase",
                   color: `var(--card-${color}-solid)`,
@@ -545,7 +545,7 @@ export function VerseForm({
               >
                 {msg.previewTitle}
               </span>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "var(--c-muted)" }}>
+              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--c-muted)" }}>
                 {parsed.display[locale]} · {version}
               </span>
             </div>
@@ -802,7 +802,7 @@ function FormLabel({
         htmlFor={htmlFor}
         style={{
           fontSize: 11,
-          fontWeight: 800,
+          fontWeight: 700,
           color: "var(--c-text)",
           letterSpacing: "0.6px",
           textTransform: "uppercase",

@@ -41,7 +41,7 @@ html:has(.vr-art[open]) {
   margin: 0;
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.4px;
 }
 /* Holds the icon the picture is drawn from, and names the serif font. */
@@ -78,7 +78,7 @@ html:has(.vr-art[open]) {
   border-radius: var(--r-full);
   font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--c-muted);
   background: transparent;
 }

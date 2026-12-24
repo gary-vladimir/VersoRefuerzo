@@ -238,7 +238,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
             <div
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 16,
                 letterSpacing: "-0.2px",
               }}
@@ -252,7 +252,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
                 marginTop: 2,
                 letterSpacing: 0.6,
                 textTransform: "uppercase",
-                fontWeight: 700,
+                fontWeight: 600,
               }}
             >
               {verse.version}
@@ -270,7 +270,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
             gap: 6,
             boxShadow: "var(--shadow-xs)",
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 14,
             color: "var(--c-text)",
           }}
@@ -292,7 +292,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
             margin: "0 16px 8px",
             fontSize: 10,
             color: "var(--c-muted)",
-            fontWeight: 800,
+            fontWeight: 700,
             letterSpacing: 0.6,
             textTransform: "uppercase",
             textAlign: "right",
@@ -391,7 +391,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
             style={{
               margin: "0 0 12px",
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 18,
               color:
                 done === "win"
@@ -423,7 +423,7 @@ export function WordScramble({ verse, text, seed, copyright, locale, strings: t 
               style={{
                 margin: "0 0 12px",
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "#B91C1C",
               }}
             >
@@ -529,7 +529,7 @@ const primaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };
@@ -541,7 +541,7 @@ const secondaryActionStyle: React.CSSProperties = {
   borderRadius: "var(--r-full)",
   padding: "10px 18px",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   display: "inline-block",
 };

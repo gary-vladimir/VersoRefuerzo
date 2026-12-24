@@ -26,7 +26,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.4px;
 }
 .vr-path-cover p {
@@ -90,7 +90,7 @@
   text-align: center;
   font-family: var(--font-display);
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   background: var(--brand-primary);
 }

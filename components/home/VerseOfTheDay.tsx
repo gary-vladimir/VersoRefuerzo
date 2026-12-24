@@ -75,7 +75,7 @@ export function VerseOfTheDay({
         <span
           style={{
             fontSize: 10,
-            fontWeight: 800,
+            fontWeight: 700,
             letterSpacing: 0.8,
             textTransform: "uppercase",
             opacity: 0.9,
@@ -89,7 +89,7 @@ export function VerseOfTheDay({
         style={{
           position: "relative",
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 18,
           letterSpacing: "-0.3px",
         }}

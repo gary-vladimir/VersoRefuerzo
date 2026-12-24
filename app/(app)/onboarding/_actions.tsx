@@ -74,7 +74,7 @@ export default function OnboardingActions({
           borderRadius: "var(--r-full)",
           height: 52,
           fontFamily: "var(--font-display)",
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: 15,
           boxShadow: "inset 0 0 0 1.5px var(--c-indigo-200)",
           cursor: loading ? "wait" : "pointer",

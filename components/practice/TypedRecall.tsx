@@ -78,7 +78,7 @@ export function TypedRecall({
             style={{
               margin: 0,
               fontFamily: "var(--font-display)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 14,
               color: "var(--c-text)",
             }}
@@ -154,7 +154,7 @@ export function TypedRecall({
               className="vr-count-pop"
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 18,
                 whiteSpace: "nowrap",
                 color:
@@ -268,7 +268,7 @@ const primaryButtonStyle: React.CSSProperties = {
   background: "var(--brand-primary)",
   color: "#fff",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
 };
@@ -281,7 +281,7 @@ const secondaryButtonStyle: React.CSSProperties = {
   background: "#fff",
   color: "var(--c-text)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
   boxShadow: "var(--shadow-xs)",
@@ -289,7 +289,7 @@ const secondaryButtonStyle: React.CSSProperties = {
 
 const smallLabelStyle: React.CSSProperties = {
   fontSize: 9,
-  fontWeight: 800,
+  fontWeight: 700,
   color: "var(--c-muted)",
   letterSpacing: 0.6,
   textTransform: "uppercase",

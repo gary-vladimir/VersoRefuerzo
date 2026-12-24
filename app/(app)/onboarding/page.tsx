@@ -45,7 +45,7 @@ export default async function OnboardingPage() {
         className="vr-fade-up"
         style={{
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 28,
           letterSpacing: "-0.6px",
           margin: 0,
@@ -94,7 +94,7 @@ export default async function OnboardingPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: 12,
                   marginTop: 1,
                 }}

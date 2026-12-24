@@ -85,7 +85,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
           alignItems: "center",
           gap: 10,
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 18,
           letterSpacing: "-0.4px",
           color: "var(--c-text)",
@@ -107,7 +107,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
           padding: "11px 14px",
           borderRadius: "var(--r-full)",
           fontFamily: "var(--font-display)",
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: 13,
           textAlign: "center",
           boxShadow: "0 8px 20px rgb(var(--card-indigo-rgb) / 0.35)",
@@ -136,7 +136,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
                 color: active ? "var(--c-indigo-700)" : "var(--c-text)",
                 background: active ? "var(--c-indigo-50)" : "transparent",
                 fontFamily: "var(--font-display)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 14,
                 transition: "background var(--dur-2) ease, color var(--dur-2) ease",
               }}
@@ -177,7 +177,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
           padding: "0 6px 12px 12px",
         }}
       >
-        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--c-muted)" }}>{t.language}</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: "var(--c-muted)" }}>{t.language}</span>
         <LanguageToggle />
       </div>
 
@@ -204,7 +204,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
             style={{
               display: "block",
               fontFamily: "var(--font-display)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 13,
               color: "var(--c-text)",
               overflow: "hidden",

@@ -109,7 +109,7 @@ export function SpokenRecall({
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
           <span
             className="vr-count-pop"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, whiteSpace: "nowrap" }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 20, whiteSpace: "nowrap" }}
           >
             {t.result(Math.round(ratio * 100))}
           </span>
@@ -122,10 +122,10 @@ export function SpokenRecall({
           <span aria-hidden className="vr-recite-mic" data-live={phase === "listening"}>
             <Mic size={20} />
           </span>
-          <span role="status" style={{ flex: 1, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 14 }}>
+          <span role="status" style={{ flex: 1, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14 }}>
             {phase === "listening" ? t.listening : t.starting}
           </span>
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--c-muted)", whiteSpace: "nowrap" }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--c-muted)", whiteSpace: "nowrap" }}>
             {t.heard(heard, words.length)}
           </span>
         </div>

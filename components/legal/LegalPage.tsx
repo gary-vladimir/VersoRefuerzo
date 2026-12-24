@@ -43,7 +43,7 @@ export function LegalPage({
               display: "inline-block",
               color: "var(--c-muted)",
               fontFamily: "var(--font-display)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 13,
               textDecoration: "none",
             }}
@@ -55,7 +55,7 @@ export function LegalPage({
         <h1
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 28,
             letterSpacing: "-0.6px",
             color: "var(--c-text)",

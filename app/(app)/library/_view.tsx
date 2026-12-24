@@ -229,7 +229,7 @@ export function LibraryView({
               color: "var(--c-indigo-700)",
               border: "none",
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 600,
               cursor: "pointer",
             }}
           >
@@ -339,7 +339,7 @@ export function LibraryView({
                     border: "none",
                     cursor: "pointer",
                     fontSize: 12,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     background: sel ? "var(--c-indigo-50)" : "#fff",
                     color: sel ? "var(--c-indigo-700)" : "var(--c-muted)",
                     boxShadow: sel ? "none" : "inset 0 0 0 1.5px var(--c-line)",
@@ -421,7 +421,7 @@ export function LibraryView({
                   border: "none",
                   cursor: "pointer",
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   background: sel ? palette.bg : "#fff",
                   color: sel ? palette.fg : "var(--c-muted)",
                   boxShadow: sel ? "none" : "inset 0 0 0 1.5px var(--c-line)",
@@ -458,7 +458,7 @@ export function LibraryView({
                 border: "none",
                 cursor: "pointer",
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 600,
                 background:
                   collectionFilter === UNGROUPED ? "var(--c-indigo-50)" : "#fff",
                 color:
@@ -581,7 +581,7 @@ const selectStyle: React.CSSProperties = {
   boxShadow: "inset 0 0 0 1.5px var(--c-line)",
   background: "#fff",
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   color: "var(--c-text)",
   fontFamily: "var(--font-sans)",
   cursor: "pointer",
@@ -593,7 +593,7 @@ function SectionLabel({ text }: { text: string }) {
       style={{
         margin: "18px 20px 0",
         fontSize: 11,
-        fontWeight: 800,
+        fontWeight: 700,
         letterSpacing: 0.6,
         textTransform: "uppercase",
         color: "var(--c-muted)",
@@ -643,7 +643,7 @@ function TabPill({
         color: active ? "#fff" : "var(--c-muted)",
         border: "none",
         fontSize: 12,
-        fontWeight: 700,
+        fontWeight: 600,
         cursor: "pointer",
       }}
     >
@@ -674,7 +674,7 @@ function EmptyCard({
     background: "var(--brand-primary)",
     color: "#fff",
     fontFamily: "var(--font-display)",
-    fontWeight: 700,
+    fontWeight: 600,
     fontSize: 13,
     textDecoration: "none",
     border: "none",
@@ -697,7 +697,7 @@ function EmptyCard({
         style={{
           margin: 0,
           fontFamily: "var(--font-display)",
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 16,
           color: "var(--c-text)",
         }}

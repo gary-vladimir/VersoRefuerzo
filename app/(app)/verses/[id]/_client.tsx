@@ -227,7 +227,7 @@ export function CardViewClient({
             color: "var(--c-text)",
             textDecoration: "none",
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 18,
           }}
         >
@@ -347,7 +347,7 @@ export function CardViewClient({
               fontSize: 13,
               color: "var(--c-emerald-500)",
               margin: "0 0 14px",
-              fontWeight: 700,
+              fontWeight: 600,
             }}
           >
             <Check size={14} strokeWidth={3} /> {t.graded}
@@ -468,7 +468,7 @@ export function CardViewClient({
                 background: preset.bg,
                 color: preset.fg,
                 fontSize: 11,
-                fontWeight: 700,
+                fontWeight: 600,
                 textDecoration: "none",
               }}
             >
@@ -492,7 +492,7 @@ export function CardViewClient({
             borderRadius: 999,
             fontSize: 11,
             color: "var(--c-indigo-700)",
-            fontWeight: 700,
+            fontWeight: 600,
             boxShadow: "var(--shadow-xs)",
           }}
         >
@@ -517,7 +517,7 @@ const pillStyle: React.CSSProperties = {
   color: "var(--c-indigo-700)",
   boxShadow: "var(--shadow-xs)",
   fontSize: 12,
-  fontWeight: 700,
+  fontWeight: 600,
   textDecoration: "none",
   cursor: "pointer",
 };
@@ -534,7 +534,7 @@ const primaryButtonStyle: React.CSSProperties = {
   background: "var(--brand-primary)",
   color: "#fff",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 17,
   letterSpacing: "-0.1px",
   boxShadow: "0 8px 20px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
@@ -625,7 +625,7 @@ function FrontFace({
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 28,
             letterSpacing: "-0.7px",
           }}
@@ -639,7 +639,7 @@ function FrontFace({
             marginTop: 4,
             letterSpacing: 1,
             textTransform: "uppercase",
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           {version}
@@ -734,7 +734,7 @@ function BackFace({
           <div
             style={{
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 16,
               color: "var(--c-text)",
             }}
@@ -745,7 +745,7 @@ function BackFace({
             style={{
               fontSize: 9,
               color: "var(--c-muted)",
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: "0.8px",
               textTransform: "uppercase",
             }}
@@ -790,7 +790,7 @@ function BackFace({
             <div
               style={{
                 fontSize: 9,
-                fontWeight: 800,
+                fontWeight: 700,
                 color: `var(--card-${color}-solid)`,
                 letterSpacing: "0.6px",
                 textTransform: "uppercase",

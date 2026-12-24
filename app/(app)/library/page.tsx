@@ -136,7 +136,7 @@ export default async function LibraryPage({
               margin: 0,
               fontFamily: "var(--font-display)",
               fontSize: 26,
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: "-0.6px",
               color: "var(--c-text)",
             }}
@@ -153,7 +153,7 @@ export default async function LibraryPage({
                 background: "var(--c-indigo-50)",
                 color: "var(--c-indigo-700)",
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 600,
                 textDecoration: "none",
               }}
             >

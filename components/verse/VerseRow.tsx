@@ -161,7 +161,7 @@ export function VerseRow({ verse, textPreview, locale, strings }: Props) {
             <span
               style={{
                 fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 14,
                 color: "var(--c-text)",
                 letterSpacing: "-0.2px",
@@ -173,7 +173,7 @@ export function VerseRow({ verse, textPreview, locale, strings }: Props) {
               style={{
                 fontSize: 9,
                 color: "var(--c-muted)",
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: "0.6px",
                 textTransform: "uppercase",
               }}
@@ -206,7 +206,7 @@ export function VerseRow({ verse, textPreview, locale, strings }: Props) {
             gap: 4,
             fontSize: 10,
             color: `var(--card-${color}-solid)`,
-            fontWeight: 700,
+            fontWeight: 600,
             flexShrink: 0,
           }}
         >

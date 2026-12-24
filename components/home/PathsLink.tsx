@@ -25,7 +25,7 @@ export function PathsLink({ locale }: { locale: "es" | "en" }) {
         <VerseIcon id="mountain" size={24} color="#fff" strokeWidth={2.1} />
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 15 }}>
+        <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
           {t.title}
         </span>
         <span style={{ display: "block", marginTop: 2, fontSize: 12.5, color: "var(--c-muted)" }}>

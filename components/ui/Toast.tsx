@@ -160,7 +160,7 @@ function ToastView({
             border: "none",
             color: "var(--c-amber-400)",
             fontFamily: "var(--font-display)",
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 14,
             cursor: "pointer",
             padding: "8px 10px",

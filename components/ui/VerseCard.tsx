@@ -70,7 +70,7 @@ export function VerseCard({ refDisplay, version, color, icon, size = "md" }: Pro
         <div
           style={{
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: dim.refSize,
             letterSpacing: "-0.4px",
             lineHeight: 1.1,
@@ -82,7 +82,7 @@ export function VerseCard({ refDisplay, version, color, icon, size = "md" }: Pro
           style={{
             marginTop: 6,
             fontSize: dim.vSize,
-            fontWeight: 700,
+            fontWeight: 600,
             letterSpacing: "0.6px",
             textTransform: "uppercase",
             opacity: 0.85,

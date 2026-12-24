@@ -49,7 +49,7 @@ export default function GlobalError({
         }}
       >
         <div style={{ textAlign: "center", maxWidth: 380 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 8px" }}>
+          <h1 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 8px" }}>
             {c.title}
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.5, color: "#6b6880", margin: "0 0 20px" }}>
@@ -64,7 +64,7 @@ export default function GlobalError({
               border: "none",
               background: "#5b5bd6",
               color: "#fff",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 14,
               cursor: "pointer",
             }}
@@ -84,7 +84,7 @@ export default function GlobalError({
                   borderRadius: 999,
                   border: "1px solid #e4e2ee",
                   background: l === locale ? "#fff" : "transparent",
-                  fontWeight: l === locale ? 800 : 500,
+                  fontWeight: l === locale ? 700 : 500,
                   cursor: "pointer",
                 }}
               >

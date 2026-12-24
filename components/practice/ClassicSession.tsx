@@ -253,7 +253,7 @@ export function ClassicSession({
               borderRadius: "var(--r-full)",
               padding: "12px 22px",
               fontFamily: "var(--font-display)",
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 14,
               cursor: "pointer",
             }}
@@ -449,7 +449,7 @@ export function ClassicSession({
               }}
             />
           </div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--c-text)" }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--c-text)" }}>
             {pos + 1}/{queue.length}
           </div>
           <MobileLanguageToggle />
@@ -509,7 +509,7 @@ export function ClassicSession({
                   textAlign: "center",
                   color: "#B91C1C",
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
                 {submitError}
@@ -586,7 +586,7 @@ export function ClassicSession({
                       borderRadius: "var(--r-full)",
                       background: "rgba(255,255,255,0.22)",
                       fontSize: 10,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       letterSpacing: 0.5,
                       textTransform: "uppercase",
                     }}
@@ -611,7 +611,7 @@ export function ClassicSession({
                   <div
                     style={{
                       fontFamily: "var(--font-display)",
-                      fontWeight: 800,
+                      fontWeight: 700,
                       fontSize: 32,
                       letterSpacing: "-1px",
                       textAlign: "center",
@@ -705,7 +705,7 @@ export function ClassicSession({
                     <div
                       style={{
                         fontFamily: "var(--font-display)",
-                        fontWeight: 800,
+                        fontWeight: 700,
                         fontSize: 16,
                       }}
                     >
@@ -715,7 +715,7 @@ export function ClassicSession({
                       style={{
                         fontSize: 9,
                         color: "var(--c-muted)",
-                        fontWeight: 700,
+                        fontWeight: 600,
                         letterSpacing: 0.8,
                         textTransform: "uppercase",
                       }}
@@ -797,7 +797,7 @@ export function ClassicSession({
                 border: "none",
                 borderRadius: "var(--r-full)",
                 fontFamily: "var(--font-display)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 17,
                 cursor: "pointer",
                 boxShadow:
@@ -931,7 +931,7 @@ export function ClassicSession({
                 borderRadius: "var(--r-full)",
                 padding: "12px 24px",
                 fontFamily: "var(--font-display)",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 13,
                 cursor: "pointer",
               }}
@@ -953,7 +953,7 @@ const secondaryActionStyle: React.CSSProperties = {
   border: "none",
   borderRadius: "var(--r-full)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 14,
   cursor: "pointer",
   boxShadow: "var(--shadow-xs)",

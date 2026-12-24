@@ -53,7 +53,7 @@ export async function drawVerseArt(
   // The canvas silently falls back to another font if these are not loaded.
   await Promise.all([
     document.fonts.load(`500 40px ${fonts.serif}`),
-    document.fonts.load(`800 40px ${fonts.display}`),
+    document.fonts.load(`700 40px ${fonts.display}`),
     document.fonts.load(`600 40px ${fonts.display}`),
   ]);
   const icon = await iconImage(opts.icon, accent);
@@ -98,7 +98,7 @@ export async function drawVerseArt(
   ctx.globalAlpha = 0.5;
   ctx.fillRect(WIDTH / 2 - 32, refY - 46, 64, 4);
   ctx.globalAlpha = 1;
-  ctx.font = `800 46px ${fonts.display}`;
+  ctx.font = `700 46px ${fonts.display}`;
   ctx.fillText(verse.label, WIDTH / 2, refY + 4, WIDTH - MARGIN * 2);
 
   // Version, app and the notice the publishers ask for.

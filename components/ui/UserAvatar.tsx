@@ -56,7 +56,7 @@ export function UserAvatar({
         alignItems: "center",
         justifyContent: "center",
         fontFamily: "var(--font-display)",
-        fontWeight: 800,
+        fontWeight: 700,
         fontSize: Math.round(size * 0.38),
         flexShrink: 0,
       }}

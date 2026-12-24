@@ -114,7 +114,7 @@ export function CollectionSheet({ id, initial, strings: t, onClose, onSaved }: P
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 17,
             color: "var(--c-text)",
           }}
@@ -194,7 +194,7 @@ const labelStyle: React.CSSProperties = {
   flexDirection: "column",
   gap: 6,
   fontSize: 11,
-  fontWeight: 800,
+  fontWeight: 700,
   color: "var(--c-text)",
   letterSpacing: "0.6px",
   textTransform: "uppercase",
@@ -223,7 +223,7 @@ const primaryStyle: React.CSSProperties = {
   background: "var(--brand-primary)",
   color: "#fff",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 15,
   cursor: "pointer",
 };
@@ -236,7 +236,7 @@ const secondaryStyle: React.CSSProperties = {
   background: "var(--c-card-soft)",
   color: "var(--c-text)",
   fontFamily: "var(--font-display)",
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: 15,
   cursor: "pointer",
 };

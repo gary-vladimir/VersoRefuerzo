@@ -52,7 +52,7 @@ export default async function PathsPage() {
             style={{
               margin: 0,
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
+              fontWeight: 700,
               fontSize: 26,
               letterSpacing: "-0.6px",
             }}
