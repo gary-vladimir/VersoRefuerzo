@@ -1,8 +1,8 @@
-// Glyphs for the five practice modes on the Practice hub. Same heavy-stroke
+// Glyphs for the practice modes on the Practice hub. Same heavy-stroke
 // line style as the rest of the icon sets; rendered white on each mode's
 // gradient tile.
 
-export type ModeName = "classic" | "firstLetter" | "scramble" | "match" | "gap";
+export type ModeName = "classic" | "firstLetter" | "scramble" | "match" | "gap" | "fade" | "listen";
 
 const PATHS: Record<ModeName, React.ReactNode> = {
   // Flashcard stack.
@@ -43,6 +43,16 @@ const PATHS: Record<ModeName, React.ReactNode> = {
     <>
       <path d="M3.5 12h3M17.5 12h3" />
       <rect x="9" y="9.3" width="6" height="5.4" rx="1.5" strokeDasharray="2.4 2.4" />
+    </>
+  ),
+  // Lines of text breaking up into dots.
+  fade: <path d="M4 7h16M4 12h9M17 12h.01M20 12h.01M4 17h4M12 17h.01M15.5 17h.01M19 17h.01" />,
+  // Headphones.
+  listen: (
+    <>
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      <rect x="3" y="14" width="4.5" height="6.5" rx="2" />
+      <rect x="16.5" y="14" width="4.5" height="6.5" rx="2" />
     </>
   ),
 };

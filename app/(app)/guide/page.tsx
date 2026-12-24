@@ -30,6 +30,8 @@ const MODE_GRADIENT: Record<ModeName, string> = {
   scramble: "var(--brand-sunrise)",
   match: "var(--brand-forest)",
   gap: "var(--brand-ember)",
+  fade: "var(--brand-rose)",
+  listen: "var(--brand-night)",
 };
 
 // Mirrors the quality buttons' colors and glyphs.

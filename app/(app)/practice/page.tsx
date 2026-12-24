@@ -2,9 +2,10 @@
 //
 // Surface for picking a practice mode and the pool it draws from. The Home
 // hero CTA still goes directly to Classic per §16.1, so the hub exists for
-// variety and discoverability of the other modes. All five modes are live
-// here: Classic and First-letter (RECALL), plus the §15.4 recognition
-// mini-games Word Scramble, Verse Match, and Fill the Gap.
+// variety and discoverability of the other modes: Classic and First-letter
+// (RECALL), Fade for learning a new verse, the §15.4 recognition mini-games
+// Word Scramble, Verse Match and Fill the Gap, and Listen for hands-free
+// review.
 //
 // This component only loads the data the §6.4 source selector needs; the
 // selector itself and the mode tiles live in the client component `_hub`.
@@ -20,6 +21,7 @@ import {
   verseCollections as vcTable,
 } from "@/db/schema";
 import { T } from "@/lib/i18n/strings";
+import { FEATURES } from "@/lib/i18n/features";
 import { compareRefs, formatDisplay } from "@/lib/bible/reference";
 import {
   PracticeHub,
@@ -113,6 +115,13 @@ export default async function PracticeHubPage() {
       gradient: "var(--brand-primary)",
     },
     {
+      title: FEATURES[locale].fade.title,
+      description: FEATURES[locale].fade.description,
+      href: "/practice/fade",
+      mode: "fade",
+      gradient: "var(--brand-rose)",
+    },
+    {
       title: t.firstLetterTitle,
       description: t.firstLetterDesc,
       href: "/practice/first-letter",
@@ -140,6 +149,13 @@ export default async function PracticeHubPage() {
       href: "/practice/gap",
       mode: "gap",
       gradient: "var(--brand-ember)",
+    },
+    {
+      title: FEATURES[locale].listen.title,
+      description: FEATURES[locale].listen.description,
+      href: "/practice/listen",
+      mode: "listen",
+      gradient: "var(--brand-night)",
     },
   ];
 

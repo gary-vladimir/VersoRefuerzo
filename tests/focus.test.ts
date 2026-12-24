@@ -3,7 +3,7 @@ import { isFocusRoute } from "@/lib/layout/focus";
 
 describe("isFocusRoute", () => {
   it("is true inside a practice session", () => {
-    for (const p of ["/practice/classic", "/practice/first-letter", "/practice/scramble", "/practice/match", "/practice/gap"]) {
+    for (const p of ["/practice/classic", "/practice/first-letter", "/practice/scramble", "/practice/match", "/practice/gap", "/practice/fade", "/practice/listen"]) {
       expect(isFocusRoute(p)).toBe(true);
     }
   });
