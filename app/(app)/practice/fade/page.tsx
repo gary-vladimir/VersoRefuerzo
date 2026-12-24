@@ -5,6 +5,7 @@
 import { redirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth/session";
 import { T } from "@/lib/i18n/strings";
+import { primeVerseText } from "@/lib/practice/primeVerseText";
 import { loadMiniGameVerses } from "@/lib/practice/loadMiniGameVerses";
 import { newSeed } from "@/lib/random";
 import { parsePracticeSource, type RawSearchParams } from "@/lib/practice/source";
@@ -23,7 +24,13 @@ export default async function FadePage({
   const t = T[locale];
 
   const source = parsePracticeSource(await searchParams);
-  const { verses } = await loadMiniGameVerses(user.id, Infinity, source);
+  const single = source.kind === "custom" && source.verseIds.length === 1 ? source.verseIds[0]! : null;
+  let { verses } = await loadMiniGameVerses(user.id, Infinity, source);
+  // The pool only holds verses whose text is stored. For one chosen verse
+  // that is a dead end, so its text is fetched first.
+  if (verses.length === 0 && single && (await primeVerseText(user.id, single))) {
+    ({ verses } = await loadMiniGameVerses(user.id, Infinity, source));
+  }
   const pick = pickToLearn(verses);
 
   if (!pick) {
@@ -42,7 +49,7 @@ export default async function FadePage({
       text={textToLearn(pick.text, pick.verse.srsState.repetitions)}
       copyright={pick.copyright}
       seed={newSeed()}
-      single={source.kind === "custom" && source.verseIds.length === 1}
+      single={single !== null}
       locale={locale}
     />
   );
