@@ -142,3 +142,30 @@
 .vr-sky canvas:focus-visible {
   outline-offset: -4px;
 }
+
+/* Home card: the galaxy bleeds off the right edge behind the text. */
+.vr-sky-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: var(--r-2xl);
+  color: #fff;
+  background: linear-gradient(120deg, #0b0a1f 0%, #1e1b4b 100%);
+  box-shadow: 0 14px 32px rgb(30 27 75 / 0.35);
+}
+.vr-sky-card-canvas {
+  position: absolute;
+  top: 50%;
+  right: -46px;
+  width: 270px;
+  height: 270px;
+  transform: translateY(-50%);
+}
+@media (max-width: 380px) {
+  .vr-sky-card-canvas {
+    right: -96px;
+  }
+}

@@ -12,19 +12,21 @@ import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 import { getServerUser } from "@/lib/auth/session";
 import { getDb } from "@/db/client";
 import { sweepDeletedVerses } from "@/lib/softDelete";
+import { buildStars } from "@/lib/sky/buildSky";
+import { loadConstellations } from "@/lib/sky/loadConstellations";
 import { verses as versesTable, bibleTextCache } from "@/db/schema";
 import { T } from "@/lib/i18n/strings";
 import { firstVerseHref } from "@/lib/bible/defaults";
 import {
   deriveEffectiveStreak,
-  endOfTzDay,
-  isSameTzDay,
+  isDueToday,
   localHour,
   localDayNumber,
 } from "@/lib/streak/streak";
 import { StreakChip } from "@/components/home/StreakChip";
 import { TodayCTA } from "@/components/home/TodayCTA";
-import { InsightsStrip } from "@/components/home/InsightsStrip";
+import { SkyCard } from "@/components/home/SkyCard";
+import { PathsLink } from "@/components/home/PathsLink";
 import { VerseOfTheDay } from "@/components/home/VerseOfTheDay";
 import { VerseRow } from "@/components/verse/VerseRow";
 import { HeaderAvatar } from "@/components/layout/HeaderAvatar";
@@ -47,18 +49,23 @@ export default async function Home() {
   // would return.
   await sweepDeletedVerses(db, user.id);
 
-  const allVerses = await db
-    .select()
-    .from(versesTable)
-    .where(and(eq(versesTable.userId, user.id), isNull(versesTable.deletedAt)))
-    .orderBy(asc(versesTable.createdAt));
+  const [allVerses, constellations] = await Promise.all([
+    db
+      .select()
+      .from(versesTable)
+      .where(and(eq(versesTable.userId, user.id), isNull(versesTable.deletedAt)))
+      .orderBy(asc(versesTable.createdAt)),
+    loadConstellations(db, user.id),
+  ]);
 
-  const endOfToday = endOfTzDay(user.timezone);
-  const dueVerses = allVerses.filter(
-    (v) =>
-      new Date(v.srsState.dueAt).getTime() <= endOfToday &&
-      !isSameTzDay(v.lastPracticedAt, user.timezone),
+  const dueVerses = allVerses.filter((v) => isDueToday(v, user.timezone));
+  const dueIds = new Set(dueVerses.map((v) => v.id));
+  const stars = buildStars(
+    allVerses.map((v) => ({ ...v, isDue: dueIds.has(v.id), text: null })),
+    locale,
+    Date.now(),
   );
+  const countStatus = (status: string) => allVerses.filter((v) => v.status === status).length;
 
   const recent = [...allVerses]
     .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
@@ -188,8 +195,14 @@ export default async function Home() {
         )}
       </section>
 
-      {/* Progress insights + verse of the day — only with a non-empty
-          library. */}
+      {isLibraryEmpty && (
+        <section style={{ padding: "12px 20px 0" }}>
+          <PathsLink locale={locale} />
+        </section>
+      )}
+
+      {/* The sky with the progress counts, the verse of the day and the
+          curated paths, only with a non-empty library. */}
       {!isLibraryEmpty && (
         <section
           style={{
@@ -199,7 +212,16 @@ export default async function Home() {
             gap: 12,
           }}
         >
-          <InsightsStrip verses={allVerses} locale={locale} />
+          <SkyCard
+            stars={stars}
+            constellations={constellations}
+            counts={{
+              new: countStatus("new"),
+              learning: countStatus("learning"),
+              mastered: countStatus("mastered"),
+            }}
+            locale={locale}
+          />
           {verseOfDay && (
             <VerseOfTheDay
               verse={verseOfDay}
@@ -209,6 +231,7 @@ export default async function Home() {
               locale={locale}
             />
           )}
+          <PathsLink locale={locale} />
         </section>
       )}
 
