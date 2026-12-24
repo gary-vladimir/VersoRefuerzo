@@ -19,7 +19,9 @@ export const T = {
     // Nav
     home: "Inicio",
     practice: "Practicar",
-    sky: "Mi cielo",
+    sky: "Mi verso universo",
+    // The phone tab bar has no room for the full name.
+    skyTab: "Mi universo",
     library: "Biblioteca",
     profile: "Perfil",
 
@@ -220,7 +222,8 @@ export const T = {
 
     home: "Home",
     practice: "Practice",
-    sky: "My sky",
+    sky: "My verse universe",
+    skyTab: "My universe",
     library: "Library",
     profile: "Profile",
 

@@ -1,6 +1,6 @@
 "use client";
 
-// Renders "my sky" as a 1080 x 1350 picture and shares it.
+// Renders "Mi verso universo" as a 1080 x 1350 picture and shares it.
 
 import { shareCanvas } from "@/lib/art/shareCanvas";
 import { FEATURES } from "@/lib/i18n/features";
@@ -51,5 +51,5 @@ export async function shareSky(
   ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.font = `600 32px ${font}`;
   ctx.fillText("versorefuerzo.web.app", width / 2, 1262);
-  await shareCanvas(canvas, "versorefuerzo-cielo.png");
+  await shareCanvas(canvas, "versorefuerzo-universo.png");
 }

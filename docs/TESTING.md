@@ -165,9 +165,9 @@ delete what you add afterwards.
   continues where it was), next, **Repetir verso**, the speed and the voice.
   With a collection selected, the verses come in Bible order.
 
-### 7b. My sky
+### 7b. Mi verso universo
 
-1. Open **Mi cielo**. The chapters appear from the center out and then your
+1. Open **Mi verso universo** (**Mi universo** in the phone tab bar). The chapters appear from the center out and then your
    stars, in the order you added them. A verse never practiced is an empty
    ring; one that is due pulses.
 2. Drag, pinch or use the wheel; zooming in shows book names, then chapter

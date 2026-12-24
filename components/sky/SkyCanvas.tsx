@@ -1,6 +1,6 @@
 "use client";
 
-// The canvas behind "Tu cielo". Owns sizing, the frame loop and, when
+// The canvas behind "Mi verso universo". Owns sizing, the frame loop and, when
 // `interactive`, the gestures: drag to pan, pinch or wheel to zoom, tap to
 // select, arrow keys to walk from star to star. What it paints lives in
 // lib/sky/draw.ts.

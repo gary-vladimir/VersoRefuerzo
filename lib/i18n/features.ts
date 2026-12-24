@@ -4,19 +4,19 @@
 
 const es = {
   sky: {
-    title: "Tu cielo",
+    title: "Mi verso universo",
     totals: (verses: number, chapters: number, books: number) =>
       `${verses} ${verses === 1 ? "estrella" : "estrellas"} · ${chapters} de 1189 capítulos · ${books} de 66 libros`,
-    introTitle: "Toda la Biblia, en un cielo",
+    introTitle: "Toda la Biblia, en un universo",
     introBody:
       "Cada punto es un capítulo: Génesis al centro, Apocalipsis en la orilla. Cada verso tuyo enciende una estrella que se apaga si no la repasas.",
-    emptyTitle: "Tu cielo espera su primera estrella",
+    emptyTitle: "Tu universo espera su primera estrella",
     emptyBody: "Hay 1189 capítulos en la Biblia. Agrega un verso y enciende el primero.",
     canvasLabel: (verses: number) =>
-      `Mapa de la Biblia como un cielo con ${verses} ${verses === 1 ? "verso" : "versos"}. Usa las flechas para ir de una estrella a otra y más o menos para acercar o alejar.`,
-    previewLabel: "Vista previa de tu cielo",
+      `Mapa de la Biblia como un universo con ${verses} ${verses === 1 ? "verso" : "versos"}. Usa las flechas para ir de una estrella a otra y más o menos para acercar o alejar.`,
+    previewLabel: "Vista previa de tu universo",
     constellations: "Constelaciones",
-    all: "Todo el cielo",
+    all: "Todo el universo",
     memory: (pct: number) => `Memoria ${pct}%`,
     memoryDue: (pct: number) => `Se está apagando · memoria ${pct}%`,
     notLit: "Aún sin encender: practícalo una vez",
@@ -27,10 +27,10 @@ const es = {
     zoomIn: "Acercar",
     zoomOut: "Alejar",
     replay: "Ver cómo se encendió",
-    share: "Compartir mi cielo",
+    share: "Compartir mi universo",
     list: "Ver como lista",
     close: "Cerrar",
-    homeCta: "Explorar mi cielo",
+    homeCta: "Explorar mi universo",
     shareLine: (chapters: number) =>
       `${chapters} de 1189 ${chapters === 1 ? "capítulo encendido" : "capítulos encendidos"}`,
   },
@@ -121,19 +121,19 @@ const es = {
 
 const en: typeof es = {
   sky: {
-    title: "Your sky",
+    title: "My verse universe",
     totals: (verses, chapters, books) =>
       `${verses} ${verses === 1 ? "star" : "stars"} · ${chapters} of 1189 chapters · ${books} of 66 books`,
-    introTitle: "The whole Bible, in one sky",
+    introTitle: "The whole Bible, in one universe",
     introBody:
       "Each speck is a chapter: Genesis at the center, Revelation at the rim. Each verse of yours lights a star that dims if you stop reviewing it.",
-    emptyTitle: "Your sky is waiting for its first star",
+    emptyTitle: "Your universe is waiting for its first star",
     emptyBody: "The Bible has 1189 chapters. Add a verse and light the first one.",
     canvasLabel: (verses) =>
-      `Map of the Bible as a sky with ${verses} ${verses === 1 ? "verse" : "verses"}. Use the arrow keys to move between stars, and plus or minus to zoom.`,
-    previewLabel: "Preview of your sky",
+      `Map of the Bible as a universe with ${verses} ${verses === 1 ? "verse" : "verses"}. Use the arrow keys to move between stars, and plus or minus to zoom.`,
+    previewLabel: "Preview of your universe",
     constellations: "Constellations",
-    all: "Whole sky",
+    all: "Whole universe",
     memory: (pct) => `Memory ${pct}%`,
     memoryDue: (pct) => `Fading · memory ${pct}%`,
     notLit: "Not lit yet: practice it once",
@@ -144,10 +144,10 @@ const en: typeof es = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     replay: "Watch it light up",
-    share: "Share my sky",
+    share: "Share my universe",
     list: "View as list",
     close: "Close",
-    homeCta: "Explore my sky",
+    homeCta: "Explore my universe",
     shareLine: (chapters) => `${chapters} of 1189 ${chapters === 1 ? "chapter" : "chapters"} lit`,
   },
   paths: {

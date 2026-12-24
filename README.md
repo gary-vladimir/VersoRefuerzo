@@ -58,10 +58,11 @@ user's library is private.
   (from a Bible, a dove and a lion to a triangle for the Trinity, a church,
   scales of justice and a broken heart) and an optional personal hint that
   stays hidden until you ask for it.
-- **Your sky.** "Mi cielo" shows the whole Bible as a galaxy of 1189
-  chapters, Genesis at the center and Revelation at the rim. Each verse you
-  keep is a star that dims as your memory of it fades and lights up again
-  when you review it. Your collections are its constellations.
+- **Your verse universe.** "Mi verso universo" shows the whole Bible as a
+  galaxy of 1189 chapters, Genesis at the center and Revelation at the rim.
+  Each verse you keep is a star that dims as your memory of it fades and
+  lights up again when you review it. Your collections are its
+  constellations.
 - **Paths.** Eight curated sets of verses, such as "Primeros pasos" or "El
   camino de Romanos", join your library in one tap and enter your review
   two a day.

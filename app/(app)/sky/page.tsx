@@ -1,4 +1,4 @@
-// /sky: "Tu cielo". The user's library drawn on a map of the whole Bible.
+// /sky: "Mi verso universo". The user's library drawn on a map of the whole Bible.
 // Loads the verses, their cached text and the collections; everything about
 // where a star goes and how bright it is comes from lib/sky.
 

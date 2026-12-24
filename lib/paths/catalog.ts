@@ -45,8 +45,8 @@ export const PATHS: readonly VersePath[] = [
     collectionColor: "amber",
     title: { es: "De principio a fin", en: "From beginning to end" },
     body: {
-      es: "La historia de la Biblia en ocho versos, de Génesis a Apocalipsis. Dibuja una constelación que cruza todo el cielo.",
-      en: "The story of the Bible in eight verses, Genesis to Revelation. It draws a constellation across the whole sky.",
+      es: "La historia de la Biblia en ocho versos, de Génesis a Apocalipsis. Dibuja una constelación que cruza todo tu universo.",
+      en: "The story of the Bible in eight verses, Genesis to Revelation. It draws a constellation across your whole universe.",
     },
     verses: [
       { ref: "GEN.1.1", icon: "sun" },
