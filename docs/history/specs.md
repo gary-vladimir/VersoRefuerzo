@@ -1,6 +1,6 @@
 # VersoRefuerzo — Product & Engineering Specification (v1)
 
-**Status:** Approved for implementation
+**Status:** Implemented (historical). Later features and changes are described in [ARCHITECTURE.md](../ARCHITECTURE.md), which wins wherever the two differ.
 **Audience:** Software engineers, designers, QA
 **Source of truth:** This document. The accompanying HTML/CSS/JS design bundle (`VersoRefuerzo.html` + supporting `*.jsx`, `tokens.jsx`, `animations.css`) is the canonical visual reference; this spec governs requirements, behavior, and scope.
 

@@ -12,8 +12,8 @@
 # Then any time you want to deploy:
 #   PROJECT_ID=my-project REGION=us-central1 ./scripts/deploy.sh
 #
-# After the first deploy, copy the Cloud Run URL into
-# Firebase → Authentication → Settings → Authorized domains.
+# The one-time setup, including Firebase Hosting and Google sign-in, is in
+# docs/DEPLOYMENT.md.
 
 set -euo pipefail
 

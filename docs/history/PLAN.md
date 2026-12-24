@@ -2,7 +2,7 @@
 
 > Companion to `specs.md`. The spec governs **what** and **why**; this plan governs **how** and **in what order**. Read `specs.md` first.
 
-> **Status: historical.** All milestones in this plan are done and v1 is live at <https://versorefuerzo.web.app>. The plan is kept as a record of how the app was built; for the current state see `README.md` and `docs/`.
+> **Status: historical.** All milestones in this plan are done and v1 is live at <https://versorefuerzo.web.app>. The plan is kept as a record of how the app was built; for the current state see the [README](../../README.md) and [docs/](../).
 
 ## Context
 
