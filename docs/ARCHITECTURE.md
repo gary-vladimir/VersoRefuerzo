@@ -140,17 +140,21 @@ The scheduler lives in `lib/srs/` and is pure functions with unit tests.
 
 ## Practice modes
 
-Every mode records attempts through `POST /api/practice/sessions`, which
-writes the session row and the verse update in one batch.
+Every mode except Escuchar records attempts through
+`POST /api/practice/sessions`, which writes the session row and the verse
+update in one batch.
 
 | Mode | Route | Class | Effect on the schedule |
 | --- | --- | --- | --- |
 | Clásico | `/practice/classic` | Recall | SM-2 grade from the four buttons |
 | Escribirlo (inside Clásico) | same | Recall | Auto-graded by a tolerant comparison (`lib/bible/compare.ts`), can be overridden |
+| Recitarlo (inside Clásico) | same | Recall | Suggested from the share of words heard (`lib/speech/align.ts`), can be overridden |
+| Desvanecer | `/practice/fade` | Recognition | Small ease nudge, marks the verse practiced today |
 | Primera letra | `/practice/first-letter` | Recall | SM-2 grade |
 | Palabras revueltas | `/practice/scramble` | Recognition | Small ease nudge, marks the verse practiced today |
 | Empareja versos | `/practice/match` | Recognition | Same, recorded per matched pair |
 | Completa el verso | `/practice/gap` | Recognition, then recall | Becomes recall once more than half the words are blank (decided on the server) |
+| Escuchar | `/practice/listen` | None | Nothing is recorded: hearing a verse does not prove it is remembered |
 
 - **Source pool** (`lib/practice/source.ts`). Every mode can draw from all
   verses, one collection, one automatic book group (`lib/bible/groups.ts`:
@@ -159,10 +163,48 @@ writes the session row and the verse update in one batch.
   (`?source=collection&collectionId=...`, `?source=book&book=PRO`,
   `?source=custom&verses=...`), so links and reloads keep the same pool.
   `?scope=all` practices the whole pool instead of only what is due.
+- **Voice.** Recitarlo uses the browser's speech recognition
+  (`lib/speech/recognition.ts`) and Escuchar its reading voice
+  (`lib/speech/say.ts`). Neither needs a server or a key. The audio never
+  reaches the app: some browsers send it to their own speech service, which
+  the privacy page explains. Firefox has no speech recognition, so the
+  Recitarlo button does not appear there.
+- **Desvanecer** (`lib/srs/fade.ts`) picks the least practiced verse of the
+  pool and, in a long one, the same chunk Clásico will ask for next.
 - **Focus mode.** On phones the bottom tab bar is hidden during a session
   (`lib/layout/focus.ts`) so it never covers the session's buttons.
 - **Randomness** in the games uses a seeded shuffle (`lib/random.ts`) so
   the server and client render the same order.
+
+## The sky
+
+`/sky` draws the user's library on a map of the Bible. No table backs it:
+everything is derived from the verses and collections.
+
+- `lib/sky/layout.ts` places the 1189 chapters on a sunflower spiral, so a
+  verse always has the same place in every user's sky.
+- `lib/sky/buildSky.ts` turns verses into stars. Brightness is an estimate
+  of how likely the verse is to be remembered right now
+  (`lib/srs/retention.ts`): 100% just after a review, 90% on its due date,
+  less after that. It is only for display and never moves the schedule.
+- `lib/sky/draw.ts` paints one frame on a 2D canvas. The full view, the Home
+  card, the shared picture and the "Noche" verse image all use it.
+- `components/sky/SkyCanvas.tsx` handles pan, pinch, wheel, taps and arrow
+  keys. With reduced motion it draws the finished sky at once.
+
+## Paths
+
+The curated sets live in `lib/paths/catalog.ts`. `POST /api/paths/[id]` adds
+the verses the user does not have yet and files the whole set in a
+collection, in one batch. Calling it again only adds what is missing. Due
+dates are spread two per day so a path does not flood the daily review.
+
+## Verse images
+
+`lib/art/verseArt.ts` paints the picture in the browser and
+`lib/art/shareCanvas.ts` hands it to the system share sheet or downloads
+it. Nothing is uploaded. Every image carries the version and the
+publisher's copyright line.
 
 ## Streaks, stats and progress
 
@@ -225,7 +267,9 @@ row is removed for good by a cleanup step on the next list read.
   the client. A choice made before signing in becomes the account language
   at sign in.
 - **Language.** All interface text is in `lib/i18n/` (Spanish and English);
-  the user's choice is stored on their account.
+  the user's choice is stored on their account. `strings.ts` has the
+  general text, `features.ts` the sky, paths, voice modes and images, and
+  `guide.ts` the guide.
 - **Sound.** `lib/sounds/player.ts` synthesizes five short cues with the
   Web Audio API: flip, pluck, thud, chime and flame.
 - **Resilience.** Route-level error, not-found and loading screens, so a
@@ -237,17 +281,24 @@ row is removed for good by a cleanup step on the next list read.
 app/
   (auth)/login/         Sign-in page
   (app)/                Signed-in pages: Home, guide, onboarding, library,
-                        practice (hub, five modes, summary), verses (new, view, edit)
+                        practice (hub, seven modes, summary), sky, paths,
+                        verses (new, view, edit)
   api/                  Route handlers: auth/session, me, bible/{text,versions},
-                        verses, collections, practice/{queue,sessions},
+                        verses, collections, paths, practice/{queue,sessions},
                         stats/home, health
   privacy/, terms/      Public legal pages
-components/             UI by area: layout, home, verse, practice, icons, ui, legal
+components/             UI by area: layout, home, sky, paths, verse, practice,
+                        icons, ui, legal
 lib/
   auth/                 Firebase client and admin, session cookie, getServerUser
   bible/                Reference parsing, API.Bible client, text cleanup,
                         book groups, tokenizing, typed-answer comparison
-  srs/                  SM-2, queue, chunking, cloze, scramble, mastery
+  srs/                  SM-2, queue, chunking, cloze, scramble, fade, mastery,
+                        retention estimate
+  sky/                  Galaxy layout, stars and canvas painter
+  paths/                Curated verse sets
+  speech/               Speech recognition, reading voice, matching spoken words
+  art/                  Verse images and sharing
   practice/             Source pools and queue loading
   streak/               Time-zone aware streaks
   i18n/                 Interface strings and the guide content
@@ -255,7 +306,7 @@ lib/
   sounds/               Synthesized sound effects
   validation/           Zod schemas
 db/                     Drizzle schema, client and migrations
-styles/                 Design tokens and animations
+styles/                 Design tokens, animations and one file per new screen
 assets/brand/           Logo files
 tests/                  Vitest suites
 scripts/                deploy.sh, cloudbuild.yaml, check-migrations.mjs

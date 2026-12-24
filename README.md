@@ -25,8 +25,8 @@
 VersoRefuerzo turns each Bible verse you want to learn into a flashcard and
 tells you when to review it, right before you would forget it. You type a
 citation such as `Juan 3:16`, the app fetches the text for you, and you
-practice a few minutes a day through a classic flashcard mode and four
-mini games.
+practice a few minutes a day: reciting from memory, letting the words fade
+away, listening hands free or playing one of the mini games.
 
 It is a non-profit project: free to use, no ads, no tracking, and every
 user's library is private.
@@ -58,16 +58,29 @@ user's library is private.
   (from a Bible, a dove and a lion to a triangle for the Trinity, a church,
   scales of justice and a broken heart) and an optional personal hint that
   stays hidden until you ask for it.
+- **Your sky.** "Mi cielo" shows the whole Bible as a galaxy of 1189
+  chapters, Genesis at the center and Revelation at the rim. Each verse you
+  keep is a star that dims as your memory of it fades and lights up again
+  when you review it. Your collections are its constellations.
+- **Paths.** Eight curated sets of verses, such as "Primeros pasos" or "El
+  camino de Romanos", join your library in one tap and enter your review
+  two a day.
+- **Verse images.** Any card becomes a phone wallpaper or a square picture,
+  in three styles, with the full text or only its first letters.
 - **Spaced repetition.** An SM-2 scheduler picks the verses due today. Four
   honest grades control the next review; "Otra vez" brings the card back in
   the same session.
-- **Five practice modes.**
-  - Clásico: recite, reveal and grade. Also lets you type the verse
-    ("Escribirlo") and auto-grades it.
+- **Seven practice modes.**
+  - Clásico: recite, reveal and grade. You can also type the verse
+    ("Escribirlo") or say it into the microphone ("Recitarlo") and watch
+    each word light up as it is heard. Both suggest a grade.
+  - Desvanecer: learn a new verse by reading it while its words disappear.
   - Primera letra: only the first letter of each word as support.
   - Palabras revueltas: put the shuffled words back in order.
   - Empareja versos: connect citations with hints.
   - Completa el verso: choose the missing words; more blanks as you improve.
+  - Escuchar: hear your verses read aloud, with a pause after each citation
+    to say it first.
 - **Practice any set.** All verses, one collection, one book group or a
   hand-picked list.
 - **Library that organizes itself.** Collections you create, plus automatic
@@ -92,8 +105,9 @@ user's library is private.
    then months. Hard ones come back sooner. A verse counts as mastered only
    after a long unaided recall of the full text.
 
-The mini games add variety and reinforcement. Classic and Primera letra are
-the modes that move the schedule forward.
+The mini games and Desvanecer add variety and reinforcement. Classic (typed
+and spoken included) and Primera letra are the modes that move the schedule
+forward.
 
 ## Tech stack
 

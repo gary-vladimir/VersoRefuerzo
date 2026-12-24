@@ -21,7 +21,9 @@ use an in-memory fake (`tests/helpers/fakeDb.ts`).
 | Scheduler | `sm2`, `queue`, `chunk`, `cloze`, `mastery`, `streak` |
 | Catalog | `catalog` (default version per language) |
 | Bible text | `reference` (parsing and Bible order), `groups` (book groups), `text` (cleanup), `tokenize`, `compare` (typed answers), `defaults` |
-| Practice | `source` (source pools), `scramble`, `focus` (tab bar hidden in sessions) |
+| Practice | `source` (source pools), `scramble`, `fade`, `focus` (tab bar hidden in sessions) |
+| Voice | `speech` (matching spoken words to the verse), `reading` (how citations are said, cutting long texts, pauses) |
+| Sky, paths and images | `sky` (layout, stars, memory estimate), `paths` (catalog and its route), `fitText` |
 | API routes | `practiceSessions.route`, `statsHome.route`, `me.route` |
 | Other | `validation` (Zod schemas), `sounds`, `sanity` |
 
@@ -66,7 +68,7 @@ delete what you add afterwards.
 1. Home greets you by first name and shows the **Cómo funciona** card with
    three steps.
 2. **Ver la guía** opens `/guide`: an intro, three steps, the four grades,
-   the five modes, library tips.
+   the practice modes, library tips.
 3. **Entendido** (or the X) hides the card, and it stays hidden after a
    reload. The guide is still reachable from the profile sheet.
 
@@ -116,10 +118,15 @@ delete what you add afterwards.
 4. Grade **Otra vez**: the card comes back later in the same session.
 5. Finish the queue: a summary screen appears, and Home's streak reads 1
    (or one more than before).
-6. Also try **Pista** (when the verse has a hint), **Saltar** (moves the
+6. Tap **Recitarlo** (Chrome, Edge or Safari) and allow the microphone. Say
+   the verse: each word appears as it is heard, and it finishes on its own
+   when all of them are in. Skip a word on purpose and tap **Terminar**: it
+   is marked in red and a grade is suggested. Deny the microphone: a message
+   explains how to turn it on. In Firefox the button is not shown.
+7. Also try **Pista** (when the verse has a hint), **Saltar** (moves the
    card to the end) and **Escribirlo** (type the verse; it is auto-graded
    with a percentage and you can still change the grade).
-7. On a phone, the bottom tab bar is hidden during the session and every
+8. On a phone, the bottom tab bar is hidden during the session and every
    button is visible without scrolling. The X at the top leaves the
    session.
 
@@ -149,6 +156,48 @@ delete what you add afterwards.
   match is recorded. If text is used as a hint, a copyright line appears.
 - **Completa el verso.** Choose the missing word among four. The number of
   blanks grows with practice; past half the words it counts as recall.
+- **Desvanecer.** Opens your least practiced verse. Each tap on **Borrar más
+  palabras** hides a quarter more. Tap a blank to peek. At the end,
+  **Recitarlo ahora** opens that verse in Clásico and **Otro verso** brings
+  a different one. **Aprenderlo** on a verse card opens this mode for it.
+- **Escuchar.** Tap play: the citation is read, there is a pause with a
+  countdown, then the verse, with its words lighting up. Try pause (it
+  continues where it was), next, **Repetir verso**, the speed and the voice.
+  With a collection selected, the verses come in Bible order.
+
+### 7b. My sky
+
+1. Open **Mi cielo**. The chapters appear from the center out and then your
+   stars, in the order you added them. A verse never practiced is an empty
+   ring; one that is due pulses.
+2. Drag, pinch or use the wheel; zooming in shows book names, then chapter
+   numbers. Tap a star for its memory and text, and an empty point to add a
+   verse from that chapter. With the keyboard, the arrows go from star to
+   star.
+3. Tap a collection: the camera frames its constellation.
+4. The share button creates a picture. On desktop it is downloaded.
+5. Practice a faded verse and come back: its star is bright again.
+6. Home shows a small version of the sky with the new, learning and mastered
+   counts.
+
+### 7c. Paths
+
+1. Home → **Caminos** → **Empezar camino** on any path. A toast says how many
+   verses were added and the card shows them as yours.
+2. The library has a collection with the path's name and all its verses.
+   Verses you already had were not duplicated and kept their progress.
+3. Home does not ask for all of them today: they arrive two per day.
+4. Delete one of the verses and return: the path offers to add only that one.
+5. A new account sees **Explorar caminos** on the onboarding screen.
+
+### 7d. Verse images
+
+1. On a verse card tap **Crear imagen**. Switch style, format and text; the
+   preview follows. In **Noche** the bright star is the chapter's real place
+   in the sky.
+2. Download it, and on a phone share it. The picture carries the version and
+   the copyright line.
+3. Set a **Primeras letras** wallpaper: the clock does not cover the verse.
 
 ### 8. Profile sheet
 
@@ -189,6 +238,10 @@ delete what you add afterwards.
 
 ## Known limitations
 
+- Recitarlo depends on the browser: Firefox does not support it, and Chrome
+  needs a connection. Escuchar stops when a phone locks, so it keeps the
+  screen awake while playing. Word by word highlighting only appears with
+  voices that report each word; with others the phrase is highlighted.
 - The streak update is a separate write after the session and verse update.
   If it is lost, it corrects itself on the next session.
 - Palabras revueltas and Empareja versos use tap to place, not drag and
