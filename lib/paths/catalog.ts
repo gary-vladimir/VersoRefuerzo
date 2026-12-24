@@ -187,8 +187,20 @@ export function findPath(id: string): VersePath | undefined {
 // unknown verses on the same morning.
 export const NEW_PER_DAY = 2;
 
-export function releaseDate(position: number, now: Date): Date {
-  const out = new Date(now);
-  out.setUTCDate(out.getUTCDate() + Math.floor(position / NEW_PER_DAY));
+// The dates for `count` new verses. `taken` holds how many days from today
+// each new verse already waiting in the library comes up, so a second path
+// queues behind the first instead of doubling the day.
+export function releaseDates(count: number, now: Date, taken: readonly number[] = []): Date[] {
+  const perDay = new Map<number, number>();
+  for (const day of taken) perDay.set(day, (perDay.get(day) ?? 0) + 1);
+  const out: Date[] = [];
+  for (let day = 0; out.length < count; day++) {
+    const free = NEW_PER_DAY - (perDay.get(day) ?? 0);
+    for (let i = 0; i < free && out.length < count; i++) {
+      const date = new Date(now);
+      date.setUTCDate(date.getUTCDate() + day);
+      out.push(date);
+    }
+  }
   return out;
 }

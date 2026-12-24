@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { FakeDb } from "./helpers/fakeDb";
-import { findPath, PATHS, releaseDate } from "@/lib/paths/catalog";
+import { findPath, PATHS, releaseDates } from "@/lib/paths/catalog";
 import { CHAPTER_COUNTS } from "@/lib/bible/chapters";
+import { INITIAL_SRS_STATE } from "@/db/schema";
 import { isValidUsfmRef } from "@/lib/bible/reference";
 import { isCardColor, isCollectionColor, isVerseIcon } from "@/lib/catalog";
 
@@ -19,6 +20,7 @@ vi.mock("@/lib/bible/apibible", () => ({
 const { POST } = await import("@/app/api/paths/[id]/route");
 const start = (id: string) => POST(new Request("http://x"), { params: Promise.resolve({ id }) });
 
+const PRACTICED = { ...INITIAL_SRS_STATE, repetitions: 3, interval: 10 };
 type Inserted = { id: string; canonicalRef: string; version: string; srsState: { dueAt: string } };
 const inserts = () => db.calls.filter((c) => c.method === "values").map((c) => c.args[0]);
 
@@ -43,8 +45,15 @@ describe("path catalog", () => {
 
   it("releases two new verses a day", () => {
     const now = new Date("2026-01-31T12:00:00Z");
-    const days = [0, 1, 2, 3, 4].map((i) => releaseDate(i, now).toISOString().slice(0, 10));
+    const days = releaseDates(5, now).map((d) => d.toISOString().slice(0, 10));
     expect(days).toEqual(["2026-01-31", "2026-01-31", "2026-02-01", "2026-02-01", "2026-02-02"]);
+  });
+
+  it("queues behind the new verses that are already waiting", () => {
+    const now = new Date("2026-01-31T12:00:00Z");
+    const days = releaseDates(4, now, [0, 0, 0, 1, 2, 2]).map((d) => d.toISOString().slice(0, 10));
+    expect(days).toEqual(["2026-02-01", "2026-02-03", "2026-02-03", "2026-02-04"]);
+    expect(releaseDates(0, now, [0])).toEqual([]);
   });
 });
 
@@ -82,7 +91,7 @@ describe("POST /api/paths/[id]", () => {
   });
 
   it("reuses verses and the collection the user already has", async () => {
-    db = new FakeDb([[{ id: "mine", canonicalRef: "PSA.23.1" }], [{ id: "col" }], []]);
+    db = new FakeDb([[{ id: "mine", canonicalRef: "PSA.23.1", srsState: PRACTICED }], [{ id: "col" }], []]);
     const body = (await (await start("psalm-23")).json()) as { collectionId: string; added: number };
     expect(body).toEqual({ collectionId: "col", added: 5 });
     const [verses, links] = inserts() as [Inserted[], { verseId: string }[]];
@@ -92,8 +101,26 @@ describe("POST /api/paths/[id]", () => {
     expect(db.argsFor("set")![0]).toMatchObject({ deletedAt: null });
   });
 
+  it("waits its turn when another path already filled the first days", async () => {
+    const dueAt = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+    const waiting = [0, 0, 1, 1].map((d, i) => ({
+      id: `w${i}`,
+      canonicalRef: `ROM.1.${i + 1}`,
+      srsState: { ...INITIAL_SRS_STATE, dueAt: dueAt(d) },
+    }));
+    db = new FakeDb([waiting, [], []]);
+    await start("psalm-23");
+    const [, verses] = inserts() as [unknown, Inserted[]];
+    expect(verses[0]!.srsState.dueAt.slice(0, 10)).toBe(dueAt(2).slice(0, 10));
+    expect(new Set(verses.map((v) => v.srsState.dueAt)).size).toBe(3);
+  });
+
   it("inserts no verses when all of them are already there", async () => {
-    const all = findPath("psalm-23")!.verses.map((v, i) => ({ id: `v${i}`, canonicalRef: v.ref }));
+    const all = findPath("psalm-23")!.verses.map((v, i) => ({
+      id: `v${i}`,
+      canonicalRef: v.ref,
+      srsState: PRACTICED,
+    }));
     db = new FakeDb([all, [], []]);
     const body = (await (await start("psalm-23")).json()) as { added: number };
     expect(body.added).toBe(0);
