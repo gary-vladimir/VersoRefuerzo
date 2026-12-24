@@ -57,7 +57,8 @@ is private.
 
 <sub>The pictures use a sample account. Its verses are from the Reina-Valera
 1909, which is in the public domain and is not one of the versions the app
-offers.</sub>
+offers. The preview under "Add a verse" is the NBLA, with its copyright
+notice.</sub>
 
 ## Features
 

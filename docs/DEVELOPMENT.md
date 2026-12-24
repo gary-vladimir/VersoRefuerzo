@@ -198,8 +198,9 @@ pnpm check:migrations && pnpm lint && pnpm test && pnpm build && pnpm typecheck
 Commits are small, one idea each, with a short plain description.
 
 The pictures in `docs/screenshots/` show the app's own screens with a sample
-library, never a real account, and verse text from the public domain
-Reina-Valera 1909. Keep it that way when you replace one.
+library, never a real account. Their verses are from the public domain
+Reina-Valera 1909, except the short NBLA preview in `new-verse.jpg`, which
+shows its copyright notice. Keep it that way when you replace one.
 
 ## 9. Troubleshooting
 
