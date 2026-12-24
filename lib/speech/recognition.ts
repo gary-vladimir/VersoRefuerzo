@@ -79,7 +79,9 @@ export function listen(opts: {
     }
   };
 
-  rec.onstart = opts.onStart;
+  rec.onstart = () => {
+    if (!stopped) opts.onStart();
+  };
   rec.onresult = (e) => {
     if (stopped) return;
     current = Array.from(e.results, (r) => r[0].transcript).join(" ");

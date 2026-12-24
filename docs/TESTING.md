@@ -22,7 +22,7 @@ use an in-memory fake (`tests/helpers/fakeDb.ts`).
 | Catalog | `catalog` (default version per language) |
 | Bible text | `reference` (parsing and Bible order), `groups` (book groups), `text` (cleanup), `tokenize`, `compare` (typed answers), `defaults` |
 | Practice | `source` (source pools), `scramble`, `fade`, `focus` (tab bar hidden in sessions) |
-| Voice | `speech` (matching spoken words to the verse), `reading` (how citations are said, cutting long texts, pauses) |
+| Voice | `speech` (matching spoken words to the verse), `recognition` (starting and stopping the microphone), `reading` (how citations are said, cutting long texts, pauses) |
 | Sky, paths and images | `sky` (layout, stars, memory estimate), `paths` (catalog and its route), `fitText` |
 | API routes | `practiceSessions.route`, `statsHome.route`, `me.route` |
 | Other | `validation` (Zod schemas), `sounds`, `sanity` |
