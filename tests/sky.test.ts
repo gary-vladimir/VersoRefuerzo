@@ -135,7 +135,9 @@ describe("buildStars", () => {
     expect(stars[0]!.label).toBe("Génesis 1:1");
     expect(stars[1]!.chapter).toBe(stars[2]!.chapter);
     expect(stars[1]!.x).not.toBe(stars[2]!.x);
-    expect(skyTotals(stars)).toEqual({ chapters: 2, books: 2 });
+    expect(skyTotals(stars)).toEqual({ chapters: 2, books: 2, lit: 0 });
+    const practiced = stars.map((s) => ({ ...s, isNew: s.id !== "a" }));
+    expect(skyTotals(practiced).lit).toBe(1);
   });
 
   it("ignores references it cannot place", () => {

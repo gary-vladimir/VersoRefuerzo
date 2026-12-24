@@ -67,8 +67,10 @@ export function buildStars(verses: readonly SkyVerse[], locale: "es" | "en", now
   return stars;
 }
 
-export function skyTotals(stars: readonly Star[]): { chapters: number; books: number } {
+// `lit` counts only the chapters with a verse that has been practiced.
+export function skyTotals(stars: readonly Star[]): { chapters: number; books: number; lit: number } {
   const chapters = new Set(stars.map((s) => s.chapter));
   const books = new Set([...chapters].map((c) => CHAPTERS[c]!.book));
-  return { chapters: chapters.size, books: books.size };
+  const lit = new Set(stars.filter((s) => !s.isNew).map((s) => s.chapter));
+  return { chapters: chapters.size, books: books.size, lit: lit.size };
 }

@@ -47,7 +47,7 @@ export function SkyCard({ stars, constellations, counts, locale }: Props) {
           {sky.title}
         </div>
         <div style={{ marginTop: 2, fontSize: 12, lineHeight: 1.4, color: "rgba(255,255,255,0.74)" }}>
-          {sky.shareLine(skyTotals(stars).chapters)}
+          {sky.shareLine(skyTotals(stars).lit)}
         </div>
         <dl style={{ display: "flex", gap: 14, margin: "14px 0 12px" }}>
           {stats.map((s) => (
