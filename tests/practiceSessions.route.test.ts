@@ -174,8 +174,8 @@ describe("POST /api/practice/sessions — recall modes", () => {
     expect(new Date(next.dueAt).getTime()).toBeGreaterThan(Date.now());
   });
 
-  it("treats first_letter and typed as recall too", async () => {
-    for (const mode of ["first_letter", "typed"]) {
+  it("treats first_letter, typed and spoken as recall too", async () => {
+    for (const mode of ["first_letter", "typed", "spoken"]) {
       primeDb({});
       await post({
         verseId: VERSE_ID,
@@ -224,8 +224,8 @@ describe("POST /api/practice/sessions — recall modes", () => {
 });
 
 describe("POST /api/practice/sessions — recognition modes", () => {
-  it("does not advance the schedule for scramble or match", async () => {
-    for (const mode of ["scramble", "match"]) {
+  it("does not advance the schedule for scramble, match or fade", async () => {
+    for (const mode of ["scramble", "match", "fade"]) {
       const matured: SrsState = {
         ...INITIAL_SRS_STATE,
         interval: 10,

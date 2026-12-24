@@ -5,6 +5,7 @@
 import { redirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth/session";
 import { T } from "@/lib/i18n/strings";
+import { FEATURES } from "@/lib/i18n/features";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { firstVerseHref } from "@/lib/bible/defaults";
 import OnboardingActions from "./_actions";
@@ -14,7 +15,8 @@ export default async function OnboardingPage() {
   const user = await getServerUser();
   if (!user) redirect("/login");
   if (user.hasCompletedOnboarding) redirect("/");
-  const t = T[user.locale === "en" ? "en" : "es"];
+  const locale = user.locale === "en" ? "en" : "es";
+  const t = T[locale];
 
   return (
     <main
@@ -107,7 +109,8 @@ export default async function OnboardingPage() {
 
       <OnboardingActions
         primaryLabel={t.addFirstVerse}
-        primaryHref={firstVerseHref(user.locale === "en" ? "en" : "es")}
+        primaryHref={firstVerseHref(locale)}
+        pathsLabel={FEATURES[locale].paths.explore}
         skipLabel={t.skip}
       />
     </main>

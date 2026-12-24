@@ -52,7 +52,8 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
       href: "/library",
       label: t.library,
       icon: "library",
-      match: (p) => p.startsWith("/library"),
+      // Paths fill the library, so its tab stays lit there.
+      match: (p) => p.startsWith("/library") || p.startsWith("/paths"),
     },
   ];
 

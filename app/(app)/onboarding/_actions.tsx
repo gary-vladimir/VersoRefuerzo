@@ -5,15 +5,17 @@ import { useState } from "react";
 export default function OnboardingActions({
   primaryLabel,
   primaryHref,
+  pathsLabel,
   skipLabel,
 }: {
   primaryLabel: string;
   primaryHref: string;
+  pathsLabel: string;
   skipLabel: string;
 }) {
-  const [loading, setLoading] = useState<null | "primary" | "skip">(null);
+  const [loading, setLoading] = useState<null | "primary" | "paths" | "skip">(null);
 
-  async function complete(target: string, which: "primary" | "skip") {
+  async function complete(target: string, which: "primary" | "paths" | "skip") {
     setLoading(which);
     await fetch("/api/me", {
       method: "PATCH",
@@ -55,10 +57,31 @@ export default function OnboardingActions({
           boxShadow:
             "0 8px 20px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.2)",
           cursor: loading ? "wait" : "pointer",
-          opacity: loading === "skip" ? 0.5 : 1,
+          opacity: loading && loading !== "primary" ? 0.5 : 1,
         }}
       >
         {loading === "primary" ? "…" : primaryLabel}
+      </button>
+      <button
+        type="button"
+        onClick={() => complete("/paths", "paths")}
+        disabled={loading !== null}
+        className="vr-press"
+        style={{
+          background: "#fff",
+          color: "var(--c-indigo-700)",
+          border: "none",
+          borderRadius: "var(--r-full)",
+          height: 52,
+          fontFamily: "var(--font-display)",
+          fontWeight: 700,
+          fontSize: 15,
+          boxShadow: "inset 0 0 0 1.5px var(--c-indigo-200)",
+          cursor: loading ? "wait" : "pointer",
+          opacity: loading && loading !== "paths" ? 0.5 : 1,
+        }}
+      >
+        {loading === "paths" ? "…" : pathsLabel}
       </button>
       <button
         type="button"
@@ -74,7 +97,7 @@ export default function OnboardingActions({
           fontWeight: 600,
           fontSize: 14,
           cursor: loading ? "wait" : "pointer",
-          opacity: loading === "primary" ? 0.5 : 1,
+          opacity: loading && loading !== "skip" ? 0.5 : 1,
         }}
       >
         {loading === "skip" ? "…" : skipLabel}

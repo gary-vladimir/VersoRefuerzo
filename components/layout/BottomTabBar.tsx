@@ -35,7 +35,8 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
       href: "/library",
       label: t.library,
       icon: "library",
-      match: (p) => p.startsWith("/library"),
+      // Paths fill the library, so its tab stays lit there.
+      match: (p) => p.startsWith("/library") || p.startsWith("/paths"),
     },
   ];
   return (
