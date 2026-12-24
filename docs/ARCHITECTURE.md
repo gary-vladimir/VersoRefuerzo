@@ -1,7 +1,7 @@
 # Architecture
 
-How VersoRefuerzo is put together. The behavior it implements is specified
-in [specs.md](../specs.md); this document explains the code as it is today.
+How VersoRefuerzo is put together, as the code is today. The specification
+version 1 was built from is kept in [history/](history/README.md).
 
 - [Overview](#overview)
 - [Request flow](#request-flow)
@@ -9,8 +9,13 @@ in [specs.md](../specs.md); this document explains the code as it is today.
 - [Bible text](#bible-text)
 - [Spaced repetition](#spaced-repetition)
 - [Practice modes](#practice-modes)
-- [Streaks, stats and progress](#streaks-stats-and-progress)
+- [Voice](#voice)
+- [Mi verso universo](#mi-verso-universo)
+- [Paths](#paths)
+- [Verse images](#verse-images)
+- [Streaks and progress](#streaks-and-progress)
 - [Data model](#data-model)
+- [API routes](#api-routes)
 - [Frontend](#frontend)
 - [Folder layout](#folder-layout)
 
@@ -37,8 +42,11 @@ Design choices that shape the code:
 - **Server components by default.** Pages read the database directly on
   the server; client components are used only where there is interaction
   (forms, practice sessions, sheets).
-- **Few dependencies.** No UI framework, no state library, no animation
-  library. Styling is plain CSS with design tokens.
+- **Few dependencies.** No UI framework and no animation library. Styling is
+  plain CSS with design tokens, and the graphics are drawn on a 2D canvas.
+- **The browser does the work it can.** Speech recognition, the reading
+  voice, sounds and pictures all run on the device, so they need no server
+  and no extra key.
 - **Free tier first.** Bible text is cached forever and shared by all
   users, the database is serverless, and the container scales to zero.
 
@@ -52,7 +60,8 @@ Design choices that shape the code:
      visits apart from Hosting traffic;
    - page requests without a session cookie go to `/login` (API routes
      answer 401 JSON instead);
-   - the current path is forwarded as `x-pathname` for server components.
+   - the current path is forwarded as `x-pathname`, which the signed-in
+     layout uses to send new accounts to `/onboarding` once.
 3. The page or route handler calls `getServerUser()`
    (`lib/auth/session.ts`), which verifies the cookie with the Firebase
    Admin SDK and loads the user row. It is memoized per request.
@@ -73,8 +82,8 @@ Design choices that shape the code:
 - After sign-in the client posts the ID token to `POST /api/auth/session`.
   The server verifies it, creates or updates the user row, and sets a
   5-day Firebase **session cookie** named `__session` (HttpOnly, SameSite
-  Lax, Secure in production). Firebase Hosting only forwards a cookie with that exact
-  name.
+  Lax, Secure in production). Firebase Hosting only forwards a cookie with
+  that exact name.
 - Sign-out (`DELETE /api/auth/session`) clears the cookie. Account deletion
   (`DELETE /api/me`) removes the user and, by cascade, all their verses,
   collections and practice history. The shared text cache is kept.
@@ -132,89 +141,99 @@ The scheduler lives in `lib/srs/` and is pure functions with unit tests.
 - **Long verses** (`chunk.ts`). Verses over 25 words are split at natural
   punctuation into 2 or 3 chunks, which are revealed cumulatively as
   repetitions grow.
-- **Mastery** (`mastery.ts`). A percentage mixes repetitions and interval.
-  The "mastered" label also requires an unaided recall of the full verse in
-  the last 30 days, so playing only the games can't graduate a verse.
+- **Mastery** (`mastery.ts`). A percentage mixes repetitions (60%) and
+  interval (40%). The "mastered" label needs 70%, four repetitions and,
+  within the last 30 days, a recall of the full verse graded "Bien" or better
+  without the hint. Playing only the games can't graduate a verse.
+- **Memory estimate** (`retention.ts`). How likely the verse is to be
+  remembered right now: 100% just after a review, 90% on its due date, less
+  after that. It is only for display and never moves the schedule.
 - **Time zones.** Due dates, "today" and streaks use the user's stored time
   zone (`lib/streak/streak.ts`), kept current by a small client component.
 
 ## Practice modes
 
-Every mode except Escuchar records attempts through
+Every mode except Escuchar records its attempts through
 `POST /api/practice/sessions`, which writes the session row and the verse
 update in one batch.
 
-| Mode | Route | Class | Effect on the schedule |
+| Mode | Route | Kind | Effect on the schedule |
 | --- | --- | --- | --- |
 | Clásico | `/practice/classic` | Recall | SM-2 grade from the four buttons |
-| Escribirlo (inside Clásico) | same | Recall | Auto-graded by a tolerant comparison (`lib/bible/compare.ts`), can be overridden |
-| Recitarlo (inside Clásico) | same | Recall | Suggested from the share of words heard (`lib/speech/align.ts`), can be overridden |
-| Desvanecer | `/practice/fade` | Recognition | Small ease nudge, marks the verse practiced today |
+| Escribirlo, inside Clásico | same | Recall | Grade suggested by a tolerant comparison (`lib/bible/compare.ts`) |
+| Recitarlo, inside Clásico | same | Recall | Grade suggested from the share of words heard (`lib/speech/align.ts`) |
 | Primera letra | `/practice/first-letter` | Recall | SM-2 grade |
-| Palabras revueltas | `/practice/scramble` | Recognition | Small ease nudge, marks the verse practiced today |
-| Empareja versos | `/practice/match` | Recognition | Same, recorded per matched pair |
-| Completa el verso | `/practice/gap` | Recognition, then recall | Becomes recall once more than half the words are blank (decided on the server) |
+| Completa el verso | `/practice/gap` | Recognition, then recall | Becomes recall once half or more of the words are blank (decided on the server) |
+| Desvanecer | `/practice/fade` | Recognition | Small ease nudge, marks the verse practiced today |
+| Palabras revueltas | `/practice/scramble` | Recognition | Same |
+| Empareja versos | `/practice/match` | Recognition | Same, once per matched pair |
 | Escuchar | `/practice/listen` | None | Nothing is recorded: hearing a verse does not prove it is remembered |
 
-- **Source pool** (`lib/practice/source.ts`). Every mode can draw from all
-  verses, one collection, one automatic book group (`lib/bible/groups.ts`:
-  a book, the Old Testament, the New Testament or the Gospels) or a
-  hand-picked list. The choice travels in the query string
-  (`?source=collection&collectionId=...`, `?source=book&book=PRO`,
-  `?source=custom&verses=...`), so links and reloads keep the same pool.
-  `?scope=all` practices the whole pool instead of only what is due.
-- **Voice.** Recitarlo uses the browser's speech recognition
-  (`lib/speech/recognition.ts`) and Escuchar its reading voice
-  (`lib/speech/say.ts`). Neither needs a server or a key. The audio never
-  reaches the app: some browsers send it to their own speech service, which
-  the privacy page explains. Firefox has no speech recognition, so the
-  Recitarlo button does not appear there.
-- **Desvanecer** (`lib/srs/fade.ts`) picks the least practiced verse of the
-  pool and, in a long one, the same chunk Clásico will ask for next.
+- **Which verses** (`lib/practice/source.ts`). Every mode can draw from all
+  verses, one collection, one automatic group (`lib/bible/groups.ts`: a book,
+  a Testament or the Gospels) or a hand-picked list. The choice travels in
+  the query string (`?source=collection&collectionId=...`,
+  `?source=book&book=PRO`, `?source=custom&verses=...`), so links and reloads
+  keep it. `?scope=all` practices everything chosen, not only what is due.
+- **Desvanecer** (`lib/srs/fade.ts`) picks the least practiced verse and, in
+  a long one, the same part Clásico will ask for next.
 - **Focus mode.** On phones the bottom tab bar is hidden during a session
   (`lib/layout/focus.ts`) so it never covers the session's buttons.
-- **Randomness** in the games uses a seeded shuffle (`lib/random.ts`) so
-  the server and client render the same order.
+- **Randomness** in the games uses a seeded shuffle (`lib/random.ts`) so the
+  server and the browser render the same order.
 
-## The sky
+## Voice
 
-`/sky` draws the user's library on a map of the Bible. No table backs it:
-everything is derived from the verses and collections.
+- **Recitarlo** uses the browser's speech recognition
+  (`lib/speech/recognition.ts`). `lib/speech/align.ts` matches what was heard
+  to the words of the verse, in order and forgiving small differences.
+- **Escuchar** uses the browser's reading voice (`lib/speech/say.ts`).
+  `lib/speech/reading.ts` turns a citation into words ("Juan 3, verso
+  16"), cuts long texts into pieces voices can handle and sets the length of
+  the pause.
+- The app never receives the audio. Some browsers send it to their own speech
+  service, which the privacy page explains.
+- Firefox has no speech recognition, so the Recitarlo button does not appear
+  there.
 
-- `lib/sky/layout.ts` places the 1189 chapters on a sunflower spiral, so a
-  verse always has the same place in every user's sky.
-- `lib/sky/buildSky.ts` turns verses into stars. Brightness is an estimate
-  of how likely the verse is to be remembered right now
-  (`lib/srs/retention.ts`): 100% just after a review, 90% on its due date,
-  less after that. It is only for display and never moves the schedule.
-- `lib/sky/draw.ts` paints one frame on a 2D canvas. The full view, the Home
+## Mi verso universo
+
+`/sky` draws the user's library on a map of the Bible. In the code it is
+called the sky. No table backs it: everything is derived from the verses and
+collections.
+
+- `lib/sky/layout.ts` places the 1189 chapters on a sunflower spiral, with
+  Genesis at the center, so a verse has the same place in every user's
+  universe.
+- `lib/sky/buildSky.ts` turns verses into stars. Their brightness is the
+  memory estimate from `lib/srs/retention.ts`.
+- `lib/sky/draw.ts` paints one frame on a canvas. The full view, the Home
   card, the shared picture and the "Noche" verse image all use it.
-- `components/sky/SkyCanvas.tsx` handles pan, pinch, wheel, taps and arrow
-  keys. With reduced motion it draws the finished sky at once.
+- `components/sky/SkyCanvas.tsx` handles drag, pinch, wheel, taps and arrow
+  keys. With reduced motion it draws the finished picture at once.
 
 ## Paths
 
-The curated sets live in `lib/paths/catalog.ts`. `POST /api/paths/[id]` adds
-the verses the user does not have yet and files the whole set in a
-collection, in one batch. Calling it again only adds what is missing. Due
-dates are spread two per day so a path does not flood the daily review.
+The eight curated sets live in `lib/paths/catalog.ts`.
+`POST /api/paths/[id]` adds the verses the user does not have yet and files
+the whole set in a collection, in one batch. Calling it again only adds what
+is missing. New verses are released two per day, and a second path waits
+behind the first, so paths never flood the daily review.
 
 ## Verse images
 
 `lib/art/verseArt.ts` paints the picture in the browser and
-`lib/art/shareCanvas.ts` hands it to the system share sheet or downloads
-it. Nothing is uploaded. Every image carries the version and the
-publisher's copyright line.
+`lib/art/shareCanvas.ts` hands it to the system share sheet or downloads it.
+Nothing is uploaded. Every image carries the version and the publisher's
+copyright line, and long passages shrink to fit (`lib/art/fitText.ts`).
 
-## Streaks, stats and progress
+## Streaks and progress
 
-- `lib/streak/streak.ts` keeps the current and best streak per user, by
-  local day. Missing a day resets the shown streak even before the next
-  practice.
-- `GET /api/stats/home` returns the numbers for Home: verses due today,
-  total, learning and mastered (new is what remains), plus the streak.
-- Verse of the day, the recent list and the "Cómo funciona" card are
-  rendered on the Home page itself.
+- `lib/streak/streak.ts` keeps the current and best streak per user, by local
+  day. Missing a day resets the shown streak even before the next practice.
+- Home reads the database directly for the verses due today, the counts (new,
+  learning, mastered), the streak, the universe card, the verse of the day
+  and the recent list.
 
 ## Data model
 
@@ -240,8 +259,29 @@ erDiagram
 | `practice_sessions` | One row per attempt: mode, recall or recognition, grade, outcome, duration, hint use |
 | `bible_text_cache` | Shared verse text and copyright per reference and version |
 
-Deleting a verse or collection is a soft delete with a 5-second undo; the
-row is removed for good by a cleanup step on the next list read.
+Deleting a verse or collection is a soft delete with a 5-second undo. The
+row is removed for good by a cleanup step on a later read
+(`lib/softDelete.ts`).
+
+## API routes
+
+Pages read the database directly, so most routes exist for changes. Every
+route needs a session except `health` and `auth/session`.
+
+| Route | Methods | Purpose |
+| --- | --- | --- |
+| `/api/auth/session` | POST, DELETE | Sign in and out |
+| `/api/me` | GET, PATCH, DELETE | Profile and preferences, account deletion |
+| `/api/bible/text` | GET | Text of one passage in one version (the live preview) |
+| `/api/bible/versions` | GET | Versions this deployment offers |
+| `/api/verses`, `/api/verses/[id]` | GET, POST, PATCH, DELETE | The library |
+| `/api/collections`, `/api/collections/[id]` | GET, POST, PATCH, DELETE | Collections (a single one has no GET) |
+| `/api/verses/[id]/restore`, `/api/collections/[id]/restore` | POST | Undo a delete |
+| `/api/paths/[id]` | POST | Start or complete a path |
+| `/api/practice/sessions` | POST | Record an attempt and update the schedule |
+| `/api/practice/queue` | GET | The verses due today |
+| `/api/stats/home` | GET | Today's numbers and the streak |
+| `/api/health` | GET | Liveness check |
 
 ## Frontend
 
@@ -252,6 +292,9 @@ row is removed for good by a cleanup step on the next list read.
   in `styles/tokens.css`; animations are in `styles/animations.css`. The
   site forces a light color scheme so dark-mode extensions don't recolor
   it. The original visual reference is in `DesignBundle/`.
+- **Type.** Plus Jakarta Sans for headings and buttons, Inter for body text
+  and Lora for verses, loaded in `app/layout.tsx`. 700 is the heaviest weight
+  used, for headings; labels and buttons use 600.
 - **Icons.** 44 verse icons (`components/icons/VerseIcons.tsx`): the
   original 18 hand-drawn ones plus 26 from Lucide, on the same 24-unit grid
   and stroke so they read as one family (ISC license in
@@ -268,8 +311,8 @@ row is removed for good by a cleanup step on the next list read.
   at sign in.
 - **Language.** All interface text is in `lib/i18n/` (Spanish and English);
   the user's choice is stored on their account. `strings.ts` has the
-  general text, `features.ts` the sky, paths, voice modes and images, and
-  `guide.ts` the guide.
+  general text, `features.ts` the universe, paths, voice modes and images,
+  and `guide.ts` the guide.
 - **Sound.** `lib/sounds/player.ts` synthesizes five short cues with the
   Web Audio API: flip, pluck, thud, chime and flame.
 - **Resilience.** Route-level error, not-found and loading screens, so a
@@ -288,7 +331,7 @@ app/
                         stats/home, health
   privacy/, terms/      Public legal pages
 components/             UI by area: layout, home, sky, paths, verse, practice,
-                        icons, ui, legal
+                        i18n, icons, ui, legal
 lib/
   auth/                 Firebase client and admin, session cookie, getServerUser
   bible/                Reference parsing, API.Bible client, text cleanup,
@@ -305,11 +348,13 @@ lib/
   layout/               Focus mode for practice sessions
   sounds/               Synthesized sound effects
   validation/           Zod schemas
+  catalog.ts            Card colors, icons and Bible versions
 db/                     Drizzle schema, client and migrations
-styles/                 Design tokens, animations and one file per new screen
+styles/                 Design tokens, animations and styles by feature
 assets/brand/           Logo files
 tests/                  Vitest suites
 scripts/                deploy.sh, cloudbuild.yaml, check-migrations.mjs
+docs/                   This guide and the others, screenshots, history
 middleware.ts           Canonical host redirect and sign-in gate
 Dockerfile              Production image (Next.js standalone output)
 DesignBundle/           The original visual design prototypes
