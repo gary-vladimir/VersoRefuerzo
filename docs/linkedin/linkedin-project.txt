@@ -29,44 +29,41 @@ DATES
 -----------------------------------------------------------------------
 
 Start: April 2026
-End: October 2026
+End: December 2026
 
 
 -----------------------------------------------------------------------
-DESCRIPTION  (about 1,700 characters, LinkedIn allows 2,000)
+DESCRIPTION  (about 1,500 characters, LinkedIn allows 2,000)
 -----------------------------------------------------------------------
 
 VersoRefuerzo is a free, ad-free web app that helps people memorize Bible
-verses using spaced repetition, the same science-based technique behind
-modern flashcard apps. I designed, built and deployed it end to end as a
-non-profit project for the Spanish-speaking Christian community.
+verses with spaced repetition, the science-based technique behind modern
+flashcard apps. I designed, built and deployed it end to end as a non-profit
+project for the Spanish-speaking Christian community.
 
-How it works: the user types a citation such as "Juan 3:16", the app
-fetches and previews the verse text, and the user personalizes the card
-with a color, an icon and a private hint. An SM-2 scheduler then decides
-which verses to review each day, right before they would be forgotten.
+How it works: type a citation such as "Juan 3:16", preview the text and make
+the card yours with a color, an icon and a private hint. An SM-2 scheduler
+picks what to review each day, right before you would forget it.
 
 Highlights:
-- Five practice modes: classic flashcards with self-grading, first-letter
-  recall, word scramble, verse matching and fill in the blank.
-- Smart library: user collections plus automatic groups by book, Old and
-  New Testament and the Gospels, always in Bible order.
-- Live verse preview, multiple Bible versions, daily streaks and progress.
-- Spanish and English interface, designed mobile first, accessible, with
-  synthesized sound effects.
-- Google sign-in with a private library per user.
+- "Mi verso universo": the 1189 chapters of the Bible as an interactive
+  galaxy, where each verse is a star that dims as your memory of it fades.
+- Seven practice modes, from classic flashcards to reciting into the
+  microphone, fading words, hands-free listening and mini games.
+- Curated paths, collections and automatic groups by Bible book.
+- Any card becomes a wallpaper or a picture to share.
+- Spanish and English, mobile first, accessible, private library per user.
 
 Engineering:
-- Full-stack Next.js 15 and React 19 in TypeScript, Postgres on Neon with
-  Drizzle ORM, Firebase Authentication with server-verified session
-  cookies.
-- Shared, permanent cache of Bible text from API.Bible, so each verse is
-  fetched only once for all users.
-- Dockerized and deployed on Google Cloud Run behind Firebase Hosting, with
-  Cloud Build, Artifact Registry and Secret Manager.
-- 180+ automated tests with Vitest and a GitHub Actions pipeline for lint,
-  tests, build and type checks.
-- Built to run within free cloud tiers.
+- Next.js 15, React 19 and TypeScript; Postgres on Neon with Drizzle ORM;
+  Firebase Authentication with server-verified session cookies.
+- Canvas 2D graphics, speech recognition and speech synthesis in the
+  browser, with no extra services.
+- Permanent shared cache of Bible text, so each verse is fetched once for
+  all users.
+- Docker on Google Cloud Run behind Firebase Hosting, with Cloud Build and
+  Secret Manager, inside free tiers.
+- 230+ automated tests with Vitest and a GitHub Actions pipeline.
 
 Try it free at versorefuerzo.web.app
 
@@ -87,7 +84,7 @@ All skills and technologies used (for reference or other sections):
 - Frontend: React 19, Next.js 15 (App Router, Server Components),
   responsive and mobile-first design, CSS design tokens and animations,
   accessibility (reduced motion, keyboard focus), internationalization
-  (Spanish and English), Web Audio API
+  (Spanish and English), Canvas 2D, Web Audio API, Web Speech API
 - Backend: Next.js Route Handlers, REST API design, Zod validation,
   Edge Middleware
 - Database: PostgreSQL, Neon serverless Postgres, Drizzle ORM, database
@@ -99,73 +96,102 @@ All skills and technologies used (for reference or other sections):
 - Testing and quality: Vitest, unit and API route testing, ESLint,
   Prettier, TypeScript strict mode
 - Algorithms: SM-2 spaced repetition scheduling, time-zone aware streaks,
-  text tokenizing and fuzzy answer comparison
+  text tokenizing, fuzzy matching of typed and spoken answers, spiral
+  layout of the Bible map
 - Third-party APIs: API.Bible, Bible Passage Reference Parser
 - Product: UX/UI design, product specification, end-to-end ownership
   from idea to production
 
 
 -----------------------------------------------------------------------
-MEDIA  (11 images, in the order to upload them)
+MEDIA  (18 images, in the order to upload them; the first six are enough)
 -----------------------------------------------------------------------
 
-1. File: docs/screenshots/mobile.jpg
-   Title: VersoRefuerzo on mobile
-   Description: Designed mobile first. Home with today's verses and
-   streak, a classic practice card, and the library organized by
-   collections and Bible books.
+1. File: docs/screenshots/hero.jpg
+   Title: VersoRefuerzo, on any screen
+   Description: The verse universe on a computer and the home screen on a phone. One
+   private library, in Spanish and English.
 
-2. File: docs/screenshots/home.jpg
+2. File: docs/screenshots/mobile.jpg
+   Title: Designed mobile first
+   Description: Home with the verses of the day, the verse universe, learning a verse
+   while its words fade, and hands-free listening.
+
+3. File: docs/screenshots/sky.jpg
+   Title: Mi verso universo
+   Description: The whole Bible as an interactive galaxy of 1189 chapters. Each verse
+   is a star that dims as the memory of it fades, and collections are
+   constellations.
+
+4. File: docs/screenshots/home.jpg
    Title: Home: what to review today
-   Description: The home screen shows how many verses are due today, the
-   daily streak, progress counts (new, learning, mastered), a verse of the
-   day and a quick "how it works" introduction.
+   Description: Verses due today, daily streak, progress, a verse of the day and the
+   latest verses.
 
-3. File: docs/screenshots/new-verse.jpg
+5. File: docs/screenshots/new-verse.jpg
    Title: Add a verse with a live preview
-   Description: Type a citation such as "Salmos 119:105", pick a Bible
-   version from the dropdown and the app previews the real verse text
+   Description: Type a citation, pick a Bible version and the app shows the real text
    before saving. No copying and pasting.
 
-4. File: docs/screenshots/classic-front.jpg
+6. File: docs/screenshots/classic-front.jpg
    Title: Classic flashcard practice
-   Description: The front of the card shows only the citation, color and
-   icon. The user recites the verse from memory, out loud, before
-   revealing it.
+   Description: The front of the card shows only the citation, color and icon. The
+   user recites the verse from memory before revealing it.
 
-5. File: docs/screenshots/classic-reveal.jpg
+7. File: docs/screenshots/classic-reveal.jpg
    Title: Self-grading with spaced repetition
-   Description: After revealing the verse, four grades (Again, Hard, Good,
-   Easy) feed an SM-2 algorithm that schedules the next review, from
-   minutes to months later.
+   Description: Four grades (Again, Hard, Good, Easy) feed an SM-2 algorithm that
+   schedules the next review, from minutes to months later.
 
-6. File: docs/screenshots/practice-hub.jpg
-   Title: Five ways to practice
-   Description: Classic, first letter, word scramble, verse match and fill
-   in the blank. Each mode can use all verses, one collection, one Bible
-   book or a custom selection.
+8. File: docs/screenshots/recite.jpg
+   Title: Recite into the microphone
+   Description: Each word appears as the browser hears it, and the app suggests a
+   grade from what was said.
 
-7. File: docs/screenshots/game-scramble.jpg
+9. File: docs/screenshots/fade.jpg
+   Title: Learn a verse as it fades
+   Description: The verse is read several times while its words disappear, until it can
+   be said without help.
+
+10. File: docs/screenshots/listen.jpg
+   Title: Hands-free listening
+   Description: Verses read aloud, with a pause after each citation to say it first.
+
+11. File: docs/screenshots/practice-hub.jpg
+   Title: Seven ways to practice
+   Description: Each mode can use all verses, one collection, one Bible book or a
+   custom selection.
+
+12. File: docs/screenshots/game-scramble.jpg
    Title: Mini game: word scramble
-   Description: Rebuild the verse by tapping the shuffled words in the
-   right order, with three lives per round.
+   Description: Rebuild the verse by tapping the shuffled words in order, with three
+   lives per round.
 
-8. File: docs/screenshots/game-match.jpg
+13. File: docs/screenshots/game-match.jpg
    Title: Mini game: verse match
-   Description: Match each citation with its hint or opening words to
-   reinforce the link between the reference and the text.
+   Description: Match each citation with its hint to link the reference and the text.
 
-9. File: docs/screenshots/library-collections.jpg
+14. File: docs/screenshots/paths.jpg
+   Title: Curated paths
+   Description: Eight sets of verses by theme that join the library with one tap and
+   enter the review two a day.
+
+15. File: docs/screenshots/verse-image.jpg
+   Title: Verse images
+   Description: Any card becomes a phone wallpaper or a square picture, in three
+   styles.
+
+16. File: docs/screenshots/library-collections.jpg
    Title: A library that organizes itself
-   Description: Custom collections like "Promesas", plus automatic groups
-   for every Bible book, the Old and New Testament and the Gospels.
+   Description: The user's collections, plus automatic groups for every Bible book, the
+   Testaments and the Gospels.
 
-10. File: docs/screenshots/library-verses.jpg
-    Title: All verses in Bible order
-    Description: Search, filter by progress or collection, and see each
-    verse's mastery, always sorted in canonical Bible order.
+17. File: docs/screenshots/library-verses.jpg
+   Title: All verses in Bible order
+   Description: Search, filter by progress or collection and see how well each verse is
+   known.
 
-11. File: docs/screenshots/guide.jpg
-    Title: Built-in "how it works" guide
-    Description: A friendly guide explains the three steps, what each grade
-    means and every practice mode, so new users get started in minutes.
+18. File: docs/screenshots/guide.jpg
+   Title: Built-in guide
+   Description: The three steps, what each grade means and every practice mode, so new
+   users get started in minutes.
