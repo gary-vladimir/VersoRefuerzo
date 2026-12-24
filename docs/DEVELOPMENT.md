@@ -11,7 +11,8 @@ accounts.
 - [5. Database](#5-database)
 - [6. Run the app](#6-run-the-app)
 - [7. Scripts](#7-scripts)
-- [8. Troubleshooting](#8-troubleshooting)
+- [8. Common changes](#8-common-changes)
+- [9. Troubleshooting](#9-troubleshooting)
 
 ---
 
@@ -20,7 +21,7 @@ accounts.
 One of:
 
 - **VS Code with Docker Desktop** (recommended). The repo ships a
-  devcontainer that pins Node 20, pnpm 9.15 and the editor extensions.
+  devcontainer with Node 20, pnpm and the editor extensions.
 - **GitHub Codespaces**, which uses the same devcontainer in the cloud.
 - **A native toolchain**: Node 20 or newer, pnpm 9.15 or newer, git.
 
@@ -150,6 +151,9 @@ Open <http://localhost:3000>:
    under the citation once it is valid.
 4. Home now shows "1 verso para hoy". Tap it to start a Classic session.
 
+The microphone (Recitarlo) works on `localhost` and over https, in Chrome,
+Edge and Safari.
+
 To try the app from a phone on the same network, start the server with
 `pnpm dev -H 0.0.0.0` and add your machine's address to Firebase's
 authorized domains. Google sign-in on phones uses a redirect, which works
@@ -173,7 +177,31 @@ best over https, so the deployed site is usually easier for phone testing.
 | `pnpm db:studio` | Open Drizzle Studio |
 | `pnpm check:migrations` | Verify migration files, journal and snapshots agree |
 
-## 8. Troubleshooting
+## 8. Common changes
+
+| To change | Edit | Keep in mind |
+| --- | --- | --- |
+| Interface text | `lib/i18n/` | Both languages. TypeScript fails when one is missing. |
+| A path (Camino) | `lib/paths/catalog.ts` | `tests/paths.test.ts` checks its references, icons and colors |
+| A verse icon | `VERSE_ICON_IDS` in `lib/catalog.ts` and `components/icons/VerseIcons.tsx` | 24-unit grid, same stroke as the others |
+| Colors, spacing, shadows | `styles/tokens.css` | Card colors are also listed in `lib/catalog.ts` |
+| Headings and labels | The component | 700 for headings, 600 for labels and buttons, nothing heavier |
+| A Bible version | `lib/catalog.ts`, `.env.example`, `scripts/deploy.sh` | It appears once its `APIBIBLE_ID_*` is set |
+| The database | `db/schema.ts`, then `pnpm db:generate` | See [Database](#5-database) |
+
+Before pushing, run the same checks as CI:
+
+```bash
+pnpm check:migrations && pnpm lint && pnpm test && pnpm build && pnpm typecheck
+```
+
+Commits are small, one idea each, with a short plain description.
+
+The pictures in `docs/screenshots/` show the app's own screens with a sample
+library, never a real account, and verse text from the public domain
+Reina-Valera 1909. Keep it that way when you replace one.
+
+## 9. Troubleshooting
 
 **`Firebase admin env vars missing`.** `.env` is missing or was not loaded.
 Run from the repo root, check the file is named exactly `.env`, restart
@@ -202,6 +230,10 @@ is empty or the key does not serve it. Set the ID and restart.
 
 **Verse text shows in English.** One of the `APIBIBLE_ID_*` values points
 at an English Bible. Look up the ID's language in the API.Bible dashboard.
+
+**The Recitarlo button is missing or the microphone does not start.** The
+browser has no speech recognition (Firefox), the page is not on `localhost`
+or https, or the microphone is blocked for the site.
 
 **No sound.** The cues are synthesized with the Web Audio API
 (`lib/sounds/player.ts`), there are no files to install. Check the sound
