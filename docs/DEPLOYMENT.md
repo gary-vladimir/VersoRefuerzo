@@ -45,6 +45,9 @@ flowchart LR
 
 ## One-time setup
 
+Already done for production. Follow it only to recreate the setup or to run
+your own copy.
+
 You need the `gcloud` CLI, logged in with an owner of the project, and
 billing linked to the project (usage stays within free tiers, but Cloud
 Build and Cloud Run require a billing account).
@@ -127,7 +130,7 @@ firebase deploy --only hosting --project versorefuerzo
 ```
 
 This only needs to be done once. New app versions reach Hosting
-automatically because the rewrite always targets the latest Cloud Run
+automatically because the rewrite targets the Cloud Run service, not one
 revision.
 
 ### 7. Allow Google sign-in on the public address
@@ -145,7 +148,14 @@ revision.
 
 ## Deploy a new version
 
-From the repo root, with the production values in `.env`:
+1. **Merge to `main` and wait for CI to pass.** If the only failure is a
+   Google Fonts download in the Build step, run it again:
+   `gh run rerun RUN_ID --failed`.
+2. **Apply new migrations, if the release has any.** The deploy does not run
+   them. With the production `DATABASE_URL` in `.env`: `pnpm db:migrate`.
+3. **Deploy** from the repo root, with the production values in `.env`. The
+   script uploads the working folder as it is, so check that `git status` is
+   clean first.
 
 ```bash
 set -a && . ./.env && set +a
@@ -160,23 +170,23 @@ PROJECT_ID=versorefuerzo REGION=us-central1 ./scripts/deploy.sh
 3. deploys it to Cloud Run with the plain settings and the Secret Manager
    references.
 
-A deploy takes several minutes, most of it the image build. Each one creates a new revision
-(`versorefuerzo-000NN-xxx`) that receives all traffic once it is healthy.
+A deploy takes about six minutes, most of it the image build. Each one
+creates a new revision (`versorefuerzo-000NN-xxx`) that receives all traffic
+once it is healthy. Changes to documentation alone need no deploy.
 
-**Check it:**
+Then check it:
 
 ```bash
 curl -s https://versorefuerzo.web.app/api/health
 gcloud run revisions list --service versorefuerzo --region us-central1 --limit 3
 ```
 
-Then sign in on the site and open a practice session.
-
-**Database migrations** are not run by the deploy. When a release includes
-a new migration, apply it first, against the production database:
+Finally, sign in on the site, open **Mi verso universo** and a practice
+session, and look for errors in the log:
 
 ```bash
-pnpm db:migrate
+gcloud logging read 'resource.type="cloud_run_revision" AND severity>=WARNING' \
+  --project versorefuerzo --freshness=1h --limit 20
 ```
 
 ## Roll back
@@ -190,7 +200,15 @@ gcloud run services update-traffic versorefuerzo --region us-central1 \
   --to-revisions=versorefuerzo-000NN-xxx=100
 ```
 
-The next `deploy.sh` run moves traffic to the new revision again.
+This pins the site to that revision: later deploys receive no traffic until
+you release it. After deploying the fix, send traffic to the newest revision
+again:
+
+```bash
+gcloud run services update-traffic versorefuerzo --region us-central1 --to-latest
+```
+
+A rollback does not undo database migrations.
 
 ## Connect a custom domain
 
