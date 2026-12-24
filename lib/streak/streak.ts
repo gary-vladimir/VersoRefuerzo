@@ -131,6 +131,19 @@ export function endOfTzDay(tz: string | null, now: Date = new Date()): number {
   return dayjs.tz(`${tomorrow}T00:00:00`, zone).valueOf() - 1;
 }
 
+// Whether a verse belongs to today's review: scheduled for today or earlier
+// and not practiced yet today (specs.md §15.4).
+export function isDueToday(
+  verse: { srsState: { dueAt: string }; lastPracticedAt: Date | null },
+  tz: string | null,
+  now: Date = new Date(),
+): boolean {
+  return (
+    new Date(verse.srsState.dueAt).getTime() <= endOfTzDay(tz, now) &&
+    !isSameTzDay(verse.lastPracticedAt, tz, now)
+  );
+}
+
 // Current local hour (0-23) in the user's tz — drives the time-of-day
 // greeting on Home.
 export function localHour(tz: string | null, now: Date = new Date()): number {

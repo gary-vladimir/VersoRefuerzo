@@ -1,7 +1,7 @@
 "use client";
 
-// Mobile bottom tab bar (specs.md §16.3 — three tabs after the §16.3
-// reduction). Visible at < 1024px via the responsive `vr-mobile-only`
+// Mobile bottom tab bar (specs.md §16.3 — Home, Practice, Sky and
+// Library). Visible at < 1024px via the responsive `vr-mobile-only`
 // helper; the DesktopSidebar takes over above that.
 //
 // Active tab is decided from the current pathname so deep links into
@@ -11,10 +11,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavIcon, type NavName } from "./NavIcons";
 
-type Strings = { home: string; practice: string; library: string };
+type Strings = { home: string; practice: string; sky: string; library: string };
 
 type Tab = {
-  href: "/" | "/practice" | "/library";
+  href: "/" | "/practice" | "/sky" | "/library";
   label: string;
   icon: NavName;
   match: (p: string) => boolean;
@@ -30,6 +30,7 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
       icon: "practice",
       match: (p) => p.startsWith("/practice"),
     },
+    { href: "/sky", label: t.sky, icon: "sky", match: (p) => p.startsWith("/sky") },
     {
       href: "/library",
       label: t.library,
@@ -71,7 +72,7 @@ export function BottomTabBar({ strings: t }: { strings: Strings }) {
               flexDirection: "column",
               alignItems: "center",
               gap: 3,
-              padding: "8px 18px",
+              padding: "8px 12px",
               minHeight: 48,
               borderRadius: 14,
               textDecoration: "none",

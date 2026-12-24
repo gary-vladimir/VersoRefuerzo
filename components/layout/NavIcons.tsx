@@ -4,7 +4,7 @@
 
 import type { ReactNode } from "react";
 
-export type NavName = "home" | "practice" | "library";
+export type NavName = "home" | "practice" | "library" | "sky";
 
 const PATHS: Record<NavName, ReactNode> = {
   home: (
@@ -20,6 +20,16 @@ const PATHS: Record<NavName, ReactNode> = {
       <path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.3 2.3 0 0 1-3.9 1.1L14.8 16H9.2l-2.3 2.3A2.3 2.3 0 0 1 3 17.2L2.1 13A5 5 0 0 1 7 7z" />
       <path d="M7.5 10v4M5.5 12h4" />
       <path d="M15.5 10.6h.01M17.8 13h.01" />
+    </>
+  ),
+  // Three joined stars: a small constellation.
+  sky: (
+    <>
+      <path d="M7.4 15.6l3.8-6M13.7 9.3l3.6 4.9" />
+      <circle cx="6" cy="17.5" r="2.1" />
+      <circle cx="12.5" cy="7.3" r="2.6" />
+      <circle cx="18.5" cy="16" r="2.1" />
+      <path d="M19.5 4.5h.01M4.5 8h.01" />
     </>
   ),
   library: (

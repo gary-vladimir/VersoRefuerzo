@@ -66,6 +66,7 @@ export function AppShell({ user, children }: Props) {
           strings={{
             home: t.home,
             practice: t.practice,
+            sky: t.sky,
             library: t.library,
             addVerse: t.addVerse,
             appName: t.appName,
@@ -81,7 +82,7 @@ export function AppShell({ user, children }: Props) {
         {/* Hidden during practice sessions; see lib/layout/focus.ts. */}
         {!focus && (
           <BottomTabBar
-            strings={{ home: t.home, practice: t.practice, library: t.library }}
+            strings={{ home: t.home, practice: t.practice, sky: t.sky, library: t.library }}
           />
         )}
 

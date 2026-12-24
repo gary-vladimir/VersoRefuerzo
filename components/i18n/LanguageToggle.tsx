@@ -131,10 +131,10 @@ export function LanguageToggle({ tone = "light" }: { tone?: "light" | "dark" }) 
 
 // For screen headers: phones only, since on desktop the sidebar has the
 // switch.
-export function MobileLanguageToggle() {
+export function MobileLanguageToggle({ tone }: { tone?: "light" | "dark" }) {
   return (
     <span className="vr-mobile-only" style={{ alignItems: "center", flexShrink: 0 }}>
-      <LanguageToggle />
+      <LanguageToggle tone={tone} />
     </span>
   );
 }

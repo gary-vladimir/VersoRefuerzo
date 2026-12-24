@@ -51,6 +51,46 @@ export const Plus = (p: Props) => (
   </Svg>
 );
 
+export const Minus = (p: Props) => (
+  <Svg {...p}>
+    <path d="M5 12h14" />
+  </Svg>
+);
+
+export const Share = (p: Props) => (
+  <Svg {...p}>
+    <path d="M12 15V4M8 7.5L12 3.5l4 4" />
+    <path d="M6 11H5v9h14v-9h-1" />
+  </Svg>
+);
+
+export const Mic = (p: Props) => (
+  <Svg {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+  </Svg>
+);
+
+export const Picture = (p: Props) => (
+  <Svg {...p}>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <circle cx="9" cy="10" r="1.6" />
+    <path d="M4 17.5l5-4 3.5 2.5 3.5-4 4.5 4.5" />
+  </Svg>
+);
+
+export const Play = (p: Props) => (
+  <Svg {...p}>
+    <path d="M7.5 5v14l11-7z" fill={p.color ?? "currentColor"} />
+  </Svg>
+);
+
+export const Pause = (p: Props) => (
+  <Svg {...p}>
+    <path d="M8.5 5.5v13M15.5 5.5v13" />
+  </Svg>
+);
+
 export const Sparkles = (p: Props) => (
   <Svg {...p}>
     <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />

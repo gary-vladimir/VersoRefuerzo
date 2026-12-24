@@ -2,7 +2,7 @@
 
 // Desktop sidebar (specs.md §10.3 + §16.3 desktop equivalent).
 // 240-px persistent left rail, visible at >= 1024px (`vr-desktop-only`
-// helper). Mirrors the mobile tab bar's three destinations and adds
+// helper). Mirrors the mobile tab bar's destinations and adds
 // an `Agregar verso` button + a user card at the bottom that opens the
 // same ProfileSheet the mobile avatar tap opens.
 
@@ -17,6 +17,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 type Strings = {
   home: string;
   practice: string;
+  sky: string;
   library: string;
   addVerse: string;
   appName: string;
@@ -24,7 +25,7 @@ type Strings = {
 };
 
 type NavItem = {
-  href: "/" | "/practice" | "/library";
+  href: "/" | "/practice" | "/sky" | "/library";
   label: string;
   icon: NavName;
   match: (p: string) => boolean;
@@ -46,6 +47,7 @@ export function DesktopSidebar({ user, onProfileClick, strings: t }: Props) {
       icon: "practice",
       match: (p) => p.startsWith("/practice"),
     },
+    { href: "/sky", label: t.sky, icon: "sky", match: (p) => p.startsWith("/sky") },
     {
       href: "/library",
       label: t.library,

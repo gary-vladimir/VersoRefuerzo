@@ -19,6 +19,7 @@ export const T = {
     // Nav
     home: "Inicio",
     practice: "Practicar",
+    sky: "Mi cielo",
     library: "Biblioteca",
     profile: "Perfil",
 
@@ -219,6 +220,7 @@ export const T = {
 
     home: "Home",
     practice: "Practice",
+    sky: "My sky",
     library: "Library",
     profile: "Profile",
 
