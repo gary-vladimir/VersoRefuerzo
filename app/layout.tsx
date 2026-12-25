@@ -1,34 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Lora, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// The font files live in the repo, so a build needs nothing from Google.
+// Each file holds the Latin characters in every weight of its range.
+const plusJakartaSans = localFont({
+  src: "../assets/fonts/plus-jakarta-sans.woff2",
+  weight: "400 700",
   variable: "--font-display-loaded",
-  display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "../assets/fonts/inter.woff2",
+  weight: "400 700",
   variable: "--font-sans-loaded",
-  display: "swap",
 });
 
-const serif = Lora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const lora = localFont({
+  src: [
+    { path: "../assets/fonts/lora.woff2", weight: "400 600", style: "normal" },
+    { path: "../assets/fonts/lora-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-serif-loaded",
-  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetBrainsMono = localFont({
+  src: "../assets/fonts/jetbrains-mono.woff2",
+  weight: "400 500",
   variable: "--font-mono-loaded",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${lora.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>{children}</body>
