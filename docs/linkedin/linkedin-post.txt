@@ -18,19 +18,19 @@ https://versorefuerzo.web.app in the first comment instead.
 ENGLISH VERSION  (about 1,600 characters)
 -----------------------------------------------------------------------
 
-I just launched VersoRefuerzo, a free app to memorize Bible verses.
+I just launched VersoRefuerzo, a free web-app to help everyone memorize Bible verses in a fun way.
 
-For a long time I wanted a simple way to keep Scripture in my memory, not
-just read it once and forget it. So I built one.
+For a long time I struggled to cite Scripture from memory, in the heat of a conversation, i hated that i always forgot the exact verse citation and exact contents when it mattered the most.
+I was the typical guy that remembered parts of the bible but not the exact contents and exact book+verse citation! I decided to do something about it while also experimenting with Claude Opus 5.5
 
 VersoRefuerzo uses spaced repetition, the same science-based method behind
 the best flashcard apps. You type a citation like "Juan 3:16", the app
 brings the verse text for you, and every day it shows you the verses you
 are about to forget. A few minutes a day is enough.
 
-What you can do:
+List of Features:
 - Add verses by citation and see the text before saving
-- Personalize each card with a color, an icon and a private hint
+- Personalize each card with a color, an icon and a private hint for you to remember better
 - Practice with classic flashcards and four mini games: first letter,
   word scramble, verse match and fill in the blank
 - Organize verses in collections, plus automatic groups by book and
@@ -43,7 +43,7 @@ your phone and your computer, in Spanish and English.
 On the technical side, I designed and built it end to end: Next.js,
 React and TypeScript, PostgreSQL on Neon, Firebase Authentication, an
 SM-2 scheduling algorithm, 180+ automated tests, and deployment on Google
-Cloud Run with Firebase Hosting, all running within free tiers.
+Cloud Run with Firebase Hosting.
 
 Try it here: https://versorefuerzo.web.app
 
