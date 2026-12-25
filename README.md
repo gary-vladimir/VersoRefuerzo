@@ -186,7 +186,9 @@ Bible text is provided by [API.Bible](https://scripture.api.bible/) and shown
 with each version's copyright notice. Citations are parsed with
 [Bible Passage Reference Parser](https://github.com/openbibleinfo/Bible-Passage-Reference-Parser).
 26 of the verse icons are from [Lucide](https://lucide.dev/)
-([license](components/icons/LUCIDE_LICENSE.txt)).
+([license](components/icons/LUCIDE_LICENSE.txt)). The fonts are Plus Jakarta
+Sans, Inter, Lora and JetBrains Mono
+([license](assets/fonts/OFL.txt)).
 
 Created by Gary Vladimir Núñez López. This is a non-commercial project; a
 license has not been chosen yet.

@@ -185,6 +185,7 @@ best over https, so the deployed site is usually easier for phone testing.
 | A path (Camino) | `lib/paths/catalog.ts` | `tests/paths.test.ts` checks its references, icons and colors |
 | A verse icon | `VERSE_ICON_IDS` in `lib/catalog.ts` and `components/icons/VerseIcons.tsx` | 24-unit grid, same stroke as the others |
 | Colors, spacing, shadows | `styles/tokens.css` | Card colors are also listed in `lib/catalog.ts` |
+| The fonts | `assets/fonts/` and `app/layout.tsx` | Latin characters only; keep `OFL.txt`, the fonts' license, next to them |
 | Headings and labels | The component | 700 for headings, 600 for labels and buttons, nothing heavier |
 | A Bible version | `lib/catalog.ts`, `.env.example`, `scripts/deploy.sh` | It appears once its `APIBIBLE_ID_*` is set |
 | The database | `db/schema.ts`, then `pnpm db:generate` | See [Database](#5-database) |
@@ -239,7 +240,3 @@ or https, or the microphone is blocked for the site.
 **No sound.** The cues are synthesized with the Web Audio API
 (`lib/sounds/player.ts`), there are no files to install. Check the sound
 toggle in the profile sheet and that the tab is not muted.
-
-**Build fails on `next/font`.** Next.js downloads Google Fonts during the
-build. Make sure the machine has outbound https, then retry: the download
-occasionally fails on its own.

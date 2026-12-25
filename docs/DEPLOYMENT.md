@@ -148,9 +148,7 @@ revision.
 
 ## Deploy a new version
 
-1. **Merge to `main` and wait for CI to pass.** If the only failure is a
-   Google Fonts download in the Build step, run it again:
-   `gh run rerun RUN_ID --failed`.
+1. **Merge to `main` and wait for CI to pass.**
 2. **Apply new migrations, if the release has any.** The deploy does not run
    them. With the production `DATABASE_URL` in `.env`: `pnpm db:migrate`.
 3. **Deploy** from the repo root, with the production values in `.env`. The
@@ -235,10 +233,6 @@ The app is designed to stay inside free tiers:
   delete old images occasionally if storage grows.
 
 ## Troubleshooting
-
-**Build fails with `Cannot read properties of null` in `next/font`.** The
-build downloads Google Fonts and the download occasionally fails. Run the
-deploy again.
 
 **Cloud Build permission errors.** One of the roles in step 4 is missing on
 the compute service account.

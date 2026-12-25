@@ -29,8 +29,7 @@ use an in-memory fake (`tests/helpers/fakeDb.ts`).
 **CI.** `.github/workflows/ci.yml` runs on every push and pull request:
 migration check, lint, tests, production build and typecheck. The command to
 run the same checks locally is in
-[DEVELOPMENT.md](DEVELOPMENT.md#8-common-changes). The build downloads Google
-Fonts, and now and then that download fails on GitHub: run the job again.
+[DEVELOPMENT.md](DEVELOPMENT.md#8-common-changes).
 
 ## Manual test plan
 

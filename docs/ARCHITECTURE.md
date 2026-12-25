@@ -295,6 +295,7 @@ route needs a session except `health` and `auth/session`.
 - **Type.** Plus Jakarta Sans for headings and buttons, Inter for body text
   and Lora for verses, loaded in `app/layout.tsx`. 700 is the heaviest weight
   used, for headings; labels and buttons use 600.
+  The files live in `assets/fonts/`, so a build does not depend on Google.
 - **Icons.** 44 verse icons (`components/icons/VerseIcons.tsx`): the
   original 18 hand-drawn ones plus 26 from Lucide, on the same 24-unit grid
   and stroke so they read as one family (ISC license in
@@ -352,6 +353,7 @@ lib/
 db/                     Drizzle schema, client and migrations
 styles/                 Design tokens, animations and styles by feature
 assets/brand/           Logo files
+assets/fonts/           The four font families and their license
 tests/                  Vitest suites
 scripts/                deploy.sh, cloudbuild.yaml, check-migrations.mjs
 docs/                   This guide and the others, screenshots, history
